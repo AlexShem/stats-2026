@@ -163,6 +163,7 @@ make handouts                                 # all student PDFs
 make all                                      # book + all handouts
 make publish                                  # make all + push the site to GitHub Pages (gh-pages)
 make new N=03 SLUG=random-variables           # branch seminar-03 + scaffold from _templates/seminar.qmd
+make lab N=13                                 # lab notebooks: labs/lab-13.py → _output/notebooks/ (student + solutions)
 make test                                     # pytest (incl. chapter rules)
 make lint                                     # ruff check + format --check
 make clean                                    # drop _output, .quarto, _freeze
@@ -306,9 +307,22 @@ Lecture notes from the course lecturer land here as they arrive, named
 the matching lecture first: notation and the order of results in the exercises
 should follow the lecture, not a textbook's own conventions.
 
+## `labs/`: notebooks for live-coding labs
+
+A lab seminar also gets a Jupyter notebook, opened in class. Its single
+source is `labs/lab-NN.py` in percent format: `# %%` code shared by both
+versions, `# %% skeleton` cells with `...` gaps (student version only),
+`# %% solution` cells (solutions version only; also `# %% [markdown]
+solution`). `make lab N=NN` builds `_output/notebooks/lab-NN.ipynb` and an
+executed `lab-NN-solutions.ipynb`; `make publish` ships only the student
+version. The first code cell holds all imports, data and `def`s, and its
+data generation must match the chapter's setup cell (same seed, same order
+of `rng` calls), so the chapter's answers equal the notebook's output.
+
 ## `src/mephi_stats/`
 
 Build-side Python, installed as an editable package by `uv sync`:
-`schedule.py` (semester dates, used by the schedule table in `index.qmd`).
+`schedule.py` (semester dates, used by the schedule table in `index.qmd`)
+and `notebooks.py` (builds the lab notebooks, see `labs/`).
 It is **not** for chapter code; chapters define their helpers inline (see
 «Explicit Python»).
