@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="А. Шемендюк">
+
+<title>12&nbsp; Семинар 13. Лабораторная: статистика на Python и однородность двух выборок – Теория вероятностей и математическая статистика</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../exams/mock-midterm.html" rel="next">
+<link href="../../seminars/12-two-samples/seminar-12.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-255a521137d2ca2477ce4f3c3dfd3e7c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Поиск не дал результатов",
+    "search-matching-documents-text": "Результаты поиска",
+    "search-copy-link-title": "Скопировать ссылку",
+    "search-hide-matches-text": "Скрыть дополнительные результаты",
+    "search-more-match-text": "дополнительный результат в этом документе",
+    "search-more-matches-text": "дополнительных результата(-ов) в этом документе",
+    "search-clear-button-title": "Очистить",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Отменить",
+    "search-submit-button-title": "Найти",
+    "search-label": "Поиск"
+  }
+}</script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      E: "\\mathrm{E}",
+      Var: "\\mathrm{Var}",
+      Prob: "\\mathbb{P}",
+      Cov: "\\mathrm{cov}",
+      indep: "\\perp\\!\\!\\!\\perp"
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Панель инструментов">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Переключить боковую панель навигации" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Путь"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../seminars/13-stats-lab/seminar-13.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Семинар 13. Лабораторная: статистика на Python и однородность двух выборок</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Поиск" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Сайт">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Теория вероятностей и математическая статистика</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AlexShem/stats-2026/" title="Исходный код" class="quarto-navigation-tool px-1" aria-label="Исходный код"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Поиск"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">О книге</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/01-addition-multiplication/seminar-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Семинар 1. Теоремы сложения и умножения вероятностей</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/02-discrete-random-variables/seminar-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Семинар 2. Дискретные случайные величины: биномиальный закон и закон Пуассона</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/03-continuous-random-variables/seminar-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Семинар 3. Непрерывные случайные величины</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/04-exponential-distribution/seminar-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Семинар 4. Показательное распределение</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/05-two-random-variables/seminar-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Семинар 5. Системы двух случайных величин</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/07-normal-plane-functions/seminar-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Семинар 7. Нормальный закон на плоскости. Функции случайных величин</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/08-lln-clt-sample/seminar-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Семинар 8. Закон больших чисел и ЦПТ. Выборка и её описание</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/09-point-estimates/seminar-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Семинар 9. Точечные оценки. Метод наибольшего правдоподобия и метод моментов</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/10-interval-estimates/seminar-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Семинар 10. Интервальные оценки</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/11-hypothesis-testing/seminar-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Семинар 11. Проверка статистических гипотез</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/12-two-samples/seminar-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Семинар 12. Критерии для дисперсий и сравнение двух выборок</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../seminars/13-stats-lab/seminar-13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Семинар 13. Лабораторная: статистика на Python и однородность двух выборок</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../exams/mock-midterm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по теории вероятностей</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Приложения</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../appendices/how-to-lie.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Как лгать при помощи статистики</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Содержание</h2>
+   
+  <ul>
+  <li><a href="#sec-s13-code" id="toc-sec-s13-code" class="nav-link active" data-scroll-target="#sec-s13-code"><span class="header-section-number">12.1</span> Код для этой главы</a></li>
+  <li><a href="#краткая-сводка" id="toc-краткая-сводка" class="nav-link" data-scroll-target="#краткая-сводка"><span class="header-section-number">12.2</span> Краткая сводка</a>
+  <ul class="collapse">
+  <li><a href="#критерий-согласия-пирсона" id="toc-критерий-согласия-пирсона" class="nav-link" data-scroll-target="#критерий-согласия-пирсона"><span class="header-section-number">12.2.1</span> Критерий согласия Пирсона</a></li>
+  <li><a href="#однородность-две-выборки-из-одного-закона" id="toc-однородность-две-выборки-из-одного-закона" class="nav-link" data-scroll-target="#однородность-две-выборки-из-одного-закона"><span class="header-section-number">12.2.2</span> Однородность: две выборки из одного закона?</a></li>
+  </ul></li>
+  <li><a href="#данные" id="toc-данные" class="nav-link" data-scroll-target="#данные"><span class="header-section-number">12.3</span> Данные</a></li>
+  <li><a href="#блок-a.-одна-выборка" id="toc-блок-a.-одна-выборка" class="nav-link" data-scroll-target="#блок-a.-одна-выборка"><span class="header-section-number">12.4</span> Блок A. Одна выборка</a>
+  <ul class="collapse">
+  <li><a href="#sec-s13-t1" id="toc-sec-s13-t1" class="nav-link" data-scroll-target="#sec-s13-t1"><span class="header-section-number">12.4.1</span> Задача 1</a></li>
+  <li><a href="#sec-s13-t2" id="toc-sec-s13-t2" class="nav-link" data-scroll-target="#sec-s13-t2"><span class="header-section-number">12.4.2</span> Задача 2</a></li>
+  <li><a href="#sec-s13-t3" id="toc-sec-s13-t3" class="nav-link" data-scroll-target="#sec-s13-t3"><span class="header-section-number">12.4.3</span> Задача 3</a></li>
+  </ul></li>
+  <li><a href="#блок-b.-старая-и-новая-версия" id="toc-блок-b.-старая-и-новая-версия" class="nav-link" data-scroll-target="#блок-b.-старая-и-новая-версия"><span class="header-section-number">12.5</span> Блок B. Старая и новая версия</a>
+  <ul class="collapse">
+  <li><a href="#sec-s13-t4" id="toc-sec-s13-t4" class="nav-link" data-scroll-target="#sec-s13-t4"><span class="header-section-number">12.5.1</span> Задача 4</a></li>
+  <li><a href="#sec-s13-t5" id="toc-sec-s13-t5" class="nav-link" data-scroll-target="#sec-s13-t5"><span class="header-section-number">12.5.2</span> Задача 5</a></li>
+  </ul></li>
+  <li><a href="#блок-c.-критерий-пирсона" id="toc-блок-c.-критерий-пирсона" class="nav-link" data-scroll-target="#блок-c.-критерий-пирсона"><span class="header-section-number">12.6</span> Блок C. Критерий Пирсона</a>
+  <ul class="collapse">
+  <li><a href="#sec-s13-t6" id="toc-sec-s13-t6" class="nav-link" data-scroll-target="#sec-s13-t6"><span class="header-section-number">12.6.1</span> Задача 6</a></li>
+  <li><a href="#sec-s13-t7" id="toc-sec-s13-t7" class="nav-link" data-scroll-target="#sec-s13-t7"><span class="header-section-number">12.6.2</span> Задача 7</a></li>
+  </ul></li>
+  <li><a href="#блок-d.-однородность-двух-выборок" id="toc-блок-d.-однородность-двух-выборок" class="nav-link" data-scroll-target="#блок-d.-однородность-двух-выборок"><span class="header-section-number">12.7</span> Блок D. Однородность двух выборок</a>
+  <ul class="collapse">
+  <li><a href="#sec-s13-t8" id="toc-sec-s13-t8" class="nav-link" data-scroll-target="#sec-s13-t8"><span class="header-section-number">12.7.1</span> Задача 8</a></li>
+  <li><a href="#sec-s13-t9" id="toc-sec-s13-t9" class="nav-link" data-scroll-target="#sec-s13-t9"><span class="header-section-number">12.7.2</span> Задача 9</a></li>
+  <li><a href="#sec-s13-t10" id="toc-sec-s13-t10" class="nav-link" data-scroll-target="#sec-s13-t10"><span class="header-section-number">12.7.3</span> Задача 10</a></li>
+  </ul></li>
+  <li><a href="#блок-e.-моделирование" id="toc-блок-e.-моделирование" class="nav-link" data-scroll-target="#блок-e.-моделирование"><span class="header-section-number">12.8</span> Блок E. Моделирование</a>
+  <ul class="collapse">
+  <li><a href="#sec-s13-t11" id="toc-sec-s13-t11" class="nav-link" data-scroll-target="#sec-s13-t11"><span class="header-section-number">12.8.1</span> Задача 11</a></li>
+  <li><a href="#sec-s13-t12" id="toc-sec-s13-t12" class="nav-link" data-scroll-target="#sec-s13-t12"><span class="header-section-number">12.8.2</span> Задача 12</a></li>
+  </ul></li>
+  <li><a href="#какой-критерий-для-какого-вопроса" id="toc-какой-критерий-для-какого-вопроса" class="nav-link" data-scroll-target="#какой-критерий-для-какого-вопроса"><span class="header-section-number">12.9</span> Какой критерий для какого вопроса</a></li>
+  <li><a href="#задачи-для-самостоятельной-работы" id="toc-задачи-для-самостоятельной-работы" class="nav-link" data-scroll-target="#задачи-для-самостоятельной-работы"><span class="header-section-number">12.10</span> Задачи для самостоятельной работы</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/AlexShem/stats-2026/issues/new" class="toc-action"><i class="bi bi-github"></i>Сообщить о проблеме</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Семинар 13. Лабораторная: статистика на Python и однородность двух выборок</span></h1>
+<p class="subtitle lead">Теория вероятностей и математическая статистика · НИЯУ МИФИ</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Автор</div>
+    <div class="quarto-title-meta-contents">
+             <p>А. Шемендюк </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Дата публикации</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">8 декабря 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../handouts/seminars/13-stats-lab/seminar-13.pdf">Скачать PDF-раздатку этого семинара</a> · <a href="../../notebooks/lab-13.ipynb">Скачать блокнот для занятия</a></p>
+<section id="sec-s13-code" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-s13-code"><span class="header-section-number">12.1</span> Код для этой главы</h2>
+<p>Все импорты, данные и функции главы собраны в одной ячейке. Данные те же, что в первой ячейке блокнота лабораторной: зерно и порядок вызовов генератора совпадают.</p>
+<div id="s13-setup" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Оформление графиков: шрифт с кириллицей и палитра, различимая при печати</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>PALETTE <span class="op">=</span> [<span class="st">"#0b5394"</span>, <span class="st">"#b45309"</span>, <span class="st">"#2e7d32"</span>, <span class="st">"#7b1fa2"</span>, <span class="st">"#c62828"</span>, <span class="st">"#00838f"</span>]</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"font.family"</span>: <span class="st">"sans-serif"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"font.sans-serif"</span>: [<span class="st">"DejaVu Sans"</span>, <span class="st">"Liberation Sans"</span>, <span class="st">"Noto Sans"</span>, <span class="st">"sans-serif"</span>],</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.unicode_minus"</span>: <span class="va">False</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>PALETTE),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.grid"</span>: <span class="va">True</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"grid.alpha"</span>: <span class="fl">0.3</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.dpi"</span>: <span class="dv">110</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.constrained_layout.use"</span>: <span class="va">True</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Генератор случайных чисел с фиксированным зерном: результаты воспроизводимы</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ALPHA <span class="op">=</span> <span class="fl">0.05</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Время ответа сервера, мс: 40 запросов к старой версии и 40 к новой</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>old <span class="op">=</span> rng.normal(<span class="dv">52</span>, <span class="dv">6</span>, size<span class="op">=</span><span class="dv">40</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>new <span class="op">=</span> rng.normal(<span class="dv">49</span>, <span class="dv">10</span>, size<span class="op">=</span><span class="dv">40</span>).<span class="bu">round</span>(<span class="dv">1</span>)</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co"># Показания двух приборов, по 200 измерений одной и той же величины</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="dv">2</span>, size<span class="op">=</span><span class="dv">200</span>).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (<span class="dv">8</span> <span class="op">+</span> rng.exponential(<span class="dv">2</span>, size<span class="op">=</span><span class="dv">200</span>)).<span class="bu">round</span>(<span class="dv">2</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ecdf(sample, t):</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Эмпирическая функция распределения выборки в точках t: доля значений &lt;= t."""</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.searchsorted(np.sort(sample), t, side<span class="op">=</span><span class="st">"right"</span>) <span class="op">/</span> <span class="bu">len</span>(sample)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f_two_sided(a, b):</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Двусторонний критерий Фишера: F = большая s^2 / меньшая s^2 и p-значение."""</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    (big, kb), (small, ks) <span class="op">=</span> <span class="bu">sorted</span>(</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        [(a.var(ddof<span class="op">=</span><span class="dv">1</span>), <span class="bu">len</span>(a) <span class="op">-</span> <span class="dv">1</span>), (b.var(ddof<span class="op">=</span><span class="dv">1</span>), <span class="bu">len</span>(b) <span class="op">-</span> <span class="dv">1</span>)], reverse<span class="op">=</span><span class="va">True</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    F <span class="op">=</span> big <span class="op">/</span> small</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> F, <span class="bu">min</span>(<span class="fl">1.0</span>, <span class="dv">2</span> <span class="op">*</span> stats.f.sf(F, kb, ks))</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pearson(obs, exp, r<span class="op">=</span><span class="dv">0</span>):</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Критерий Пирсона: chi2, число степеней свободы k - 1 - r и p-значение."""</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    obs, exp <span class="op">=</span> np.asarray(obs, dtype<span class="op">=</span><span class="bu">float</span>), np.asarray(exp, dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    chi2 <span class="op">=</span> ((obs <span class="op">-</span> exp) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> exp).<span class="bu">sum</span>()</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="bu">len</span>(obs) <span class="op">-</span> <span class="dv">1</span> <span class="op">-</span> r</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> chi2, k, stats.chi2.sf(chi2, k)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> homogeneity_table(a, b, bins):</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Таблица частот 2 x bins по интервалам между квантилями объединённой выборки."""</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    edges <span class="op">=</span> np.quantile(np.concatenate([a, b]), np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, bins <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    edges[<span class="dv">0</span>], edges[<span class="op">-</span><span class="dv">1</span>] <span class="op">=</span> <span class="op">-</span>np.inf, np.inf</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array([np.histogram(a, edges)[<span class="dv">0</span>], np.histogram(b, edges)[<span class="dv">0</span>]])</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="краткая-сводка" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="краткая-сводка"><span class="header-section-number">12.2</span> Краткая сводка</h2>
+<p>Лабораторная повторяет на данных критерии семинаров 10–12 и добавляет новый вопрос: <strong>взяты ли две выборки из одного распределения?</strong> Работаем в блокноте Jupyter: каждую величину сначала считаем по формуле, потом сверяем с готовой функцией <code>scipy.stats</code>. Блокнот с заготовками кода лежит на сайте курса рядом с этой главой.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Уведомление
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Обозначения.</strong> В главе используются стандартные обозначения. В задачнике то же самое записано иначе:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Здесь</th>
+<th style="text-align: left;">Лектор</th>
+<th style="text-align: left;">Гмурман</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_i\)</span>: наблюдённые частоты</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(n_i\)</span>: эмпирические частоты</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(n p_i\)</span>: ожидаемые частоты при <span class="math inline">\(H_0\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(n_i'\)</span>: теоретические частоты</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\chi^2\)</span>: значение критерия</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{\text{набл}}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{1-\alpha}(k)\)</span>: квантиль уровня <span class="math inline">\(1 - \alpha\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{\text{кр}}(\alpha; k)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k\)</span> групп, <span class="math inline">\(r\)</span> оценённых параметров, <span class="math inline">\(k - 1 - r\)</span> ст. св.</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(s\)</span> групп, <span class="math inline">\(k = s - 1 - r\)</span> ст. св.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(F_n\)</span>, <span class="math inline">\(G_m\)</span>: эмпирические функции распределения</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(F^*(x)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<section id="критерий-согласия-пирсона" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="критерий-согласия-пирсона"><span class="header-section-number">12.2.1</span> Критерий согласия Пирсона</h3>
+<p>Наблюдения разбиты на <span class="math inline">\(k\)</span> групп (значения или интервалы), <span class="math inline">\(n_i\)</span> есть число наблюдений в группе <span class="math inline">\(i\)</span>, <span class="math inline">\(p_i\)</span> есть вероятность группы при <span class="math inline">\(H_0\)</span>. Если <span class="math inline">\(H_0\)</span> верна, то <span id="eq-s13-pearson"><span class="math display">\[
+\chi^2 = \sum_{i=1}^k \frac{(n_i - n p_i)^2}{n p_i}
+\tag{12.1}\]</span></span> при большом <span class="math inline">\(n\)</span> имеет примерно закон <span class="math inline">\(\chi^2\)</span> с <span class="math inline">\(k - 1 - r\)</span> степенями свободы, где <span class="math inline">\(r\)</span> есть число параметров закона, оценённых по той же выборке (для нормального закона <span class="math inline">\(r = 2\)</span>: <span class="math inline">\(\mu\)</span> и <span class="math inline">\(\sigma\)</span>). Большие отклонения частот говорят против <span class="math inline">\(H_0\)</span>, поэтому область правосторонняя: <span class="math inline">\(\chi^2 &gt; \chi^2_{1-\alpha}(k - 1 - r)\)</span>. Приближение работает, если все <span class="math inline">\(n p_i \geqslant 5\)</span>; малочисленные группы объединяют.</p>
+</section>
+<section id="однородность-две-выборки-из-одного-закона" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="однородность-две-выборки-из-одного-закона"><span class="header-section-number">12.2.2</span> Однородность: две выборки из одного закона?</h3>
+<p>Выборки <span class="math inline">\(x_1, \dots, x_n\)</span> и <span class="math inline">\(y_1, \dots, y_m\)</span> независимы, <span class="math inline">\(H_0\colon\)</span> у них одна и та же функция распределения. Два способа.</p>
+<p><strong>Критерий <span class="math inline">\(\chi^2\)</span> однородности.</strong> Ось разбивается на <span class="math inline">\(k\)</span> интервалов, получается таблица частот <span class="math inline">\(n_{ij}\)</span> размера <span class="math inline">\(2 \times k\)</span> (строка есть выборка, столбец есть интервал). При <span class="math inline">\(H_0\)</span> ожидаемая частота клетки равна <span class="math inline">\(E_{ij} = R_i C_j / N\)</span>, где <span class="math inline">\(R_i\)</span> есть сумма строки, <span class="math inline">\(C_j\)</span> есть сумма столбца, <span class="math inline">\(N = n + m\)</span>. Критерий <span class="math display">\[
+\chi^2 = \sum_{i, j} \frac{(n_{ij} - E_{ij})^2}{E_{ij}}
+\]</span> имеет <span class="math inline">\((2 - 1)(k - 1) = k - 1\)</span> степеней свободы. Та же формула проверяет однородность любой таблицы сопряжённости <span class="math inline">\(a \times b\)</span> с <span class="math inline">\((a - 1)(b - 1)\)</span> степенями свободы.</p>
+<p><strong>Критерий Колмогорова–Смирнова.</strong> Сравниваются эмпирические функции распределения: <span class="math display">\[
+D = \max_t \bigl|F_n(t) - G_m(t)\bigr|.
+\]</span> Максимум достигается в одной из точек объединённой выборки. При <span class="math inline">\(H_0\)</span> значение <span class="math inline">\(D\)</span> мало; при больших <span class="math inline">\(n, m\)</span> граница уровня 0,05 примерно <span class="math inline">\(1{,}36\sqrt{(n + m)/(nm)}\)</span>. Разбивать на интервалы не нужно.</p>
+<p><strong>Главная мысль.</strong> Критерии Стьюдента и Фишера сравнивают только среднее и дисперсию. Распределения с одинаковыми <span class="math inline">\(\mu\)</span> и <span class="math inline">\(\sigma^2\)</span>, но разной формой они не различат; критерии однородности различат.</p>
+</section>
+</section>
+<section id="данные" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="данные"><span class="header-section-number">12.3</span> Данные</h2>
+<p>Первая ячейка блокнота создаёт четыре выборки:</p>
+<ul>
+<li><code>old</code>, <code>new</code>: время ответа сервера в миллисекундах, по 40 запросов к старой и к новой версии;</li>
+<li><code>x</code>, <code>y</code>: показания двух приборов, измеряющих одну и ту же величину, по 200 измерений.</li>
+</ul>
+<p>Уровень значимости везде <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+</section>
+<section id="блок-a.-одна-выборка" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="блок-a.-одна-выборка"><span class="header-section-number">12.4</span> Блок A. Одна выборка</h2>
+<section id="sec-s13-t1" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="sec-s13-t1"><span class="header-section-number">12.4.1</span> Задача 1</h3>
+<p>Найдите <span class="math inline">\(n\)</span>, <span class="math inline">\(\bar x\)</span> и исправленную дисперсию <span class="math inline">\(s^2\)</span> выборки <code>old</code> по определению, через суммы. Сверьте с <code>old.mean()</code>, <code>old.var(ddof=1)</code>. Что считает <code>old.var()</code> без <code>ddof</code>?</p>
+</section>
+<section id="sec-s13-t2" class="level3" data-number="12.4.2">
+<h3 data-number="12.4.2" class="anchored" data-anchor-id="sec-s13-t2"><span class="header-section-number">12.4.2</span> Задача 2</h3>
+<p>Постройте 95-процентный доверительный интервал для <span class="math inline">\(\mu\)</span> по выборке <code>old</code> при неизвестной <span class="math inline">\(\sigma\)</span> и сверьте со <code>stats.t.interval</code>.</p>
+</section>
+<section id="sec-s13-t3" class="level3" data-number="12.4.3">
+<h3 data-number="12.4.3" class="anchored" data-anchor-id="sec-s13-t3"><span class="header-section-number">12.4.3</span> Задача 3</h3>
+<p>Документация обещает среднее время ответа 50 мс. Проверьте <span class="math inline">\(H_0\colon \mu = 50\)</span> против <span class="math inline">\(H_1\colon \mu \neq 50\)</span> по выборке <code>old</code>; сверьте со <code>stats.ttest_1samp</code>. Согласуется ли вывод с интервалом задачи 2?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(n = 40\)</span>, <span class="math inline">\(\bar x = 52{,}33\)</span>, <span class="math inline">\(s^2 = 24{,}69\)</span>. Без <code>ddof</code> numpy делит на <span class="math inline">\(n\)</span>, это смещённая оценка <span class="math inline">\(\hat\sigma^2 = \frac{n-1}{n} s^2\)</span>.</p>
+<p>Интервал <span class="math inline">\(\bar x \pm t_{0{,}975}(39)\, s/\sqrt{n}\)</span>, <span class="math inline">\(t_{0{,}975}(39) = 2{,}023\)</span>: <span class="math inline">\((50{,}74;\ 53{,}92)\)</span>. Критерий <span class="math inline">\(T = (\bar x - 50)/(s/\sqrt n) = 2{,}97\)</span>, <span class="math inline">\(p = 0{,}005\)</span>: <span class="math inline">\(H_0\)</span> отвергаем. Это то же самое, что «50 не лежит в 95-процентном интервале».</p>
+<p>Проверка: формулы против функций <code>scipy</code>.</p>
+<div id="s13-t1-check" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="bu">len</span>(old)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>xbar <span class="op">=</span> old.<span class="bu">sum</span>() <span class="op">/</span> n</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>s2 <span class="op">=</span> ((old <span class="op">-</span> xbar) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">/</span> (n <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>half <span class="op">=</span> stats.t.ppf(<span class="dv">1</span> <span class="op">-</span> ALPHA <span class="op">/</span> <span class="dv">2</span>, n <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> np.sqrt(s2 <span class="op">/</span> n)</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> (xbar <span class="op">-</span> <span class="dv">50</span>) <span class="op">/</span> np.sqrt(s2 <span class="op">/</span> n)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"по формулам: среднее = </span><span class="sc">{</span>xbar<span class="sc">:.3f}</span><span class="ss">, s^2 = </span><span class="sc">{</span>s2<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"интервал (</span><span class="sc">{</span>xbar <span class="op">-</span> half<span class="sc">:.3f}</span><span class="ss">; </span><span class="sc">{</span>xbar <span class="op">+</span> half<span class="sc">:.3f}</span><span class="ss">), T = </span><span class="sc">{</span>T<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"p = </span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> stats<span class="sc">.</span>t<span class="sc">.</span>sf(<span class="bu">abs</span>(T), n <span class="op">-</span> <span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"scipy:       среднее = </span><span class="sc">{</span>old<span class="sc">.</span>mean()<span class="sc">:.3f}</span><span class="ss">, s^2 = </span><span class="sc">{</span>old<span class="sc">.</span>var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"интервал </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">round</span>(stats.t.interval(<span class="fl">0.95</span>, n <span class="op">-</span> <span class="dv">1</span>, xbar, np.sqrt(s2 <span class="op">/</span> n)), <span class="dv">3</span>)<span class="sc">}</span><span class="ss">, "</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"</span><span class="sc">{</span>stats<span class="sc">.</span>ttest_1samp(old, <span class="dv">50</span>)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>по формулам: среднее = 52.332, s^2 = 24.689, интервал (50.743; 53.922), T = 2.969, p = 0.0051
+scipy:       среднее = 52.332, s^2 = 24.689, интервал [50.743 53.922], TtestResult(statistic=np.float64(2.968903767332042), pvalue=np.float64(0.005089549166106363), df=np.int64(39))</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="блок-b.-старая-и-новая-версия" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="блок-b.-старая-и-новая-версия"><span class="header-section-number">12.5</span> Блок B. Старая и новая версия</h2>
+<section id="sec-s13-t4" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="sec-s13-t4"><span class="header-section-number">12.5.1</span> Задача 4</h3>
+<p>Нарисуйте гистограммы <code>old</code> и <code>new</code> на одном графике. Проверьте равенство дисперсий двусторонним критерием Фишера (готовой функции в <code>scipy</code> нет), затем сравните средние: <code>stats.ttest_ind</code> с объединённой дисперсией и с <code>equal_var=False</code> (критерий Уэлча). Каким из двух критериев для средних здесь можно пользоваться?</p>
+</section>
+<section id="sec-s13-t5" class="level3" data-number="12.5.2">
+<h3 data-number="12.5.2" class="anchored" data-anchor-id="sec-s13-t5"><span class="header-section-number">12.5.2</span> Задача 5</h3>
+<p>Нарисуйте эмпирические функции распределения <code>old</code> и <code>new</code>, найдите <span class="math inline">\(D = \max_t |F_n(t) - G_m(t)|\)</span> перебором точек объединённой выборки и сверьте со <code>stats.ks_2samp</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(s^2_{\text{old}} = 24{,}7\)</span>, <span class="math inline">\(s^2_{\text{new}} = 137{,}4\)</span>, <span class="math inline">\(F = 5{,}57 &gt; f_{0{,}975}(39, 39) = 1{,}89\)</span>, <span class="math inline">\(p \approx 4{,}5 \cdot 10^{-7}\)</span>: дисперсии различаются. Значит, критерий Стьюдента с объединённой дисперсией не годится, смотрим на Уэлча: <span class="math inline">\(p = 0{,}46\)</span>, средние не различаются. Новая версия в среднем ни быстрее, ни медленнее, но гораздо менее стабильна.</p>
+<p>Колмогоров–Смирнов: <span class="math inline">\(D = 0{,}375\)</span> (в точке 43,4 мс) больше границы <span class="math inline">\(1{,}36\sqrt{80/1600} = 0{,}304\)</span>, <span class="math inline">\(p = 0{,}007\)</span>: распределения различаются.</p>
+<p>Проверка: все критерии блока.</p>
+<div id="s13-t4-check" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>F, p_F <span class="op">=</span> f_two_sided(old, new)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Фишер: F = </span><span class="sc">{</span>F<span class="sc">:.3f}</span><span class="ss">, p = </span><span class="sc">{</span>p_F<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"объединённый t:"</span>, stats.ttest_ind(old, new))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Уэлч:          "</span>, stats.ttest_ind(old, new, equal_var<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>t_all <span class="op">=</span> np.sort(np.concatenate([old, new]))</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"D перебором = </span><span class="sc">{</span>np<span class="sc">.</span><span class="bu">abs</span>(ecdf(old, t_all) <span class="op">-</span> ecdf(new, t_all))<span class="sc">.</span><span class="bu">max</span>()<span class="sc">:.3f}</span><span class="ss">;"</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>      stats.ks_2samp(old, new))</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Фишер: F = 5.567, p = 4.50e-07
+объединённый t: TtestResult(statistic=np.float64(0.7450567857448979), pvalue=np.float64(0.4584765289376136), df=np.float64(78.0))
+Уэлч:           TtestResult(statistic=np.float64(0.7450567857448979), pvalue=np.float64(0.4595552845418399), df=np.float64(52.57366715291632))
+D перебором = 0.375; KstestResult(statistic=np.float64(0.375), pvalue=np.float64(0.006760732303569208), statistic_location=np.float64(43.4), statistic_sign=np.int8(-1))</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Сравнить средние, получить <span class="math inline">\(p = 0{,}46\)</span> и заключить «версии одинаковы». Критерий для средних отвечает только про средние.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="блок-c.-критерий-пирсона" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="блок-c.-критерий-пирсона"><span class="header-section-number">12.6</span> Блок C. Критерий Пирсона</h2>
+<section id="sec-s13-t6" class="level3" data-number="12.6.1">
+<h3 data-number="12.6.1" class="anchored" data-anchor-id="sec-s13-t6"><span class="header-section-number">12.6.1</span> Задача 6</h3>
+<p>Игральную кость бросили 120 раз; грани 1–6 выпали 16, 25, 18, 22, 14 и 25 раз. Можно ли считать кость правильной? Сверьте со <code>stats.chisquare</code>.</p>
+</section>
+<section id="sec-s13-t7" class="level3" data-number="12.6.2">
+<h3 data-number="12.6.2" class="anchored" data-anchor-id="sec-s13-t7"><span class="header-section-number">12.6.2</span> Задача 7</h3>
+<p>Проверьте, согласуется ли выборка <code>old</code> с нормальным законом. Разбейте ось на 5 интервалов равной вероятности для <span class="math inline">\(N(\bar x, s^2)\)</span>, тогда ожидаемая частота каждого интервала равна <span class="math inline">\(40/5 = 8\)</span>. Сколько степеней свободы у критерия?</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Задача 6.</strong> <span class="math inline">\(n p_i = 20\)</span>, <span class="math inline">\(\chi^2 = \frac{16 + 25 + 4 + 4 + 36 + 25}{20} = 5{,}5\)</span>, <span class="math inline">\(k = 6 - 1 = 5\)</span>, <span class="math inline">\(\chi^2_{0{,}95}(5) = 11{,}07\)</span>: оснований отвергнуть <span class="math inline">\(H_0\)</span> нет (<span class="math inline">\(p = 0{,}36\)</span>).</p>
+<p><strong>Задача 7.</strong> Границы интервалов <span class="math inline">\(\bar x + s\, z_{j/5}\)</span>: <span class="math inline">\(-\infty\)</span>; 48,15; 51,07; 53,59; 56,51; <span class="math inline">\(+\infty\)</span>. Частоты 7, 10, 7, 9, 7, <span class="math inline">\(\chi^2 = \frac{1 + 4 + 1 + 1 + 1}{8} = 1{,}0\)</span>. Оценены два параметра, поэтому <span class="math inline">\(k = 5 - 1 - 2 = 2\)</span>, <span class="math inline">\(\chi^2_{0{,}95}(2) = 5{,}99\)</span>, <span class="math inline">\(p = 0{,}61\)</span>: с нормальным законом выборка согласуется.</p>
+<p>Проверка: обе задачи через <code>pearson</code> и <code>stats.chisquare</code>.</p>
+<div id="s13-t6-check" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>counts <span class="op">=</span> np.array([<span class="dv">16</span>, <span class="dv">25</span>, <span class="dv">18</span>, <span class="dv">22</span>, <span class="dv">14</span>, <span class="dv">25</span>])</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"кость:"</span>, pearson(counts, np.full(<span class="dv">6</span>, <span class="dv">20</span>)), stats.chisquare(counts))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>edges <span class="op">=</span> stats.norm.ppf(np.linspace(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">6</span>), old.mean(), old.std(ddof<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>obs <span class="op">=</span> np.histogram(old, bins<span class="op">=</span>edges)[<span class="dv">0</span>]</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"границы:"</span>, edges.<span class="bu">round</span>(<span class="dv">2</span>), <span class="st">"частоты:"</span>, obs)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"нормальность old:"</span>, pearson(obs, np.full(<span class="dv">5</span>, <span class="dv">8</span>), r<span class="op">=</span><span class="dv">2</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>      stats.chisquare(obs, np.full(<span class="dv">5</span>, <span class="dv">8</span>), ddof<span class="op">=</span><span class="dv">2</span>))</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>кость: (np.float64(5.5), 5, np.float64(0.357945880850958)) Power_divergenceResult(statistic=np.float64(5.5), pvalue=np.float64(0.357945880850958))
+границы: [ -inf 48.15 51.07 53.59 56.51   inf] частоты: [ 7 10  7  9  7]
+нормальность old: (np.float64(1.0), 2, np.float64(0.6065306597126334)) Power_divergenceResult(statistic=np.float64(1.0), pvalue=np.float64(0.6065306597126334))</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Забыть вычесть число оценённых параметров: с <span class="math inline">\(k = 4\)</span> вместо <span class="math inline">\(k = 2\)</span> критерий становится слишком снисходительным к <span class="math inline">\(H_0\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="блок-d.-однородность-двух-выборок" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="блок-d.-однородность-двух-выборок"><span class="header-section-number">12.7</span> Блок D. Однородность двух выборок</h2>
+<section id="sec-s13-t8" class="level3" data-number="12.7.1">
+<h3 data-number="12.7.1" class="anchored" data-anchor-id="sec-s13-t8"><span class="header-section-number">12.7.1</span> Задача 8</h3>
+<p>Сравните средние и дисперсии показаний приборов <code>x</code> и <code>y</code> критериями Стьюдента и Фишера. Можно ли по результатам сказать, что приборы одинаковы?</p>
+</section>
+<section id="sec-s13-t9" class="level3" data-number="12.7.2">
+<h3 data-number="12.7.2" class="anchored" data-anchor-id="sec-s13-t9"><span class="header-section-number">12.7.2</span> Задача 9</h3>
+<p>Нарисуйте рядом гистограммы (в масштабе плотности) и эмпирические функции распределения <code>x</code> и <code>y</code>, примените критерий Колмогорова–Смирнова.</p>
+</section>
+<section id="sec-s13-t10" class="level3" data-number="12.7.3">
+<h3 data-number="12.7.3" class="anchored" data-anchor-id="sec-s13-t10"><span class="header-section-number">12.7.3</span> Задача 10</h3>
+<p>Разбейте объединённую выборку на 6 интервалов по её квантилям, составьте таблицу частот <span class="math inline">\(2 \times 6\)</span> и проверьте однородность критерием <span class="math inline">\(\chi^2\)</span>. Сверьте со <code>stats.chi2_contingency</code>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Задача 8.</strong> Средние 10,07 и 10,04, дисперсии 4,72 и 4,50: Стьюдент даёт <span class="math inline">\(p = 0{,}91\)</span>, Фишер <span class="math inline">\(p = 0{,}74\)</span>. Различий не видно, но это не доказывает, что законы одинаковы.</p>
+<p><strong>Задача 9.</strong> Картинка (<a href="#fig-s13-devices" class="quarto-xref">Рисунок&nbsp;<span>12.1</span></a>) сразу показывает разницу: второй прибор не даёт значений меньше 8, его распределение несимметрично и имеет длинный правый хвост. <span class="math inline">\(D = 0{,}21 &gt; 1{,}36\sqrt{400/40000} = 0{,}136\)</span>, <span class="math inline">\(p = 3 \cdot 10^{-4}\)</span>: <span class="math inline">\(H_0\)</span> отвергаем.</p>
+<div id="cell-fig-s13-devices" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.5</span>))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>bins <span class="op">=</span> np.histogram_bin_edges(np.concatenate([x, y]), bins<span class="op">=</span><span class="dv">20</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>ax1.hist(x, bins<span class="op">=</span>bins, density<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"прибор 1"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>ax1.hist(y, bins<span class="op">=</span>bins, density<span class="op">=</span><span class="va">True</span>, alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"прибор 2"</span>)</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"показание"</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>ax1.legend()</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>t_all <span class="op">=</span> np.sort(np.concatenate([x, y]))</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>ax2.step(t_all, ecdf(x, t_all), where<span class="op">=</span><span class="st">"post"</span>, label<span class="op">=</span><span class="st">"$F_n$: прибор 1"</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>ax2.step(t_all, ecdf(y, t_all), where<span class="op">=</span><span class="st">"post"</span>, label<span class="op">=</span><span class="st">"$G_m$: прибор 2"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"показание"</span>)</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>ax2.legend()</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-s13-devices" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-s13-devices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="seminar-13_files/figure-html/fig-s13-devices-output-1.png" width="1002" height="397" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s13-devices-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Рисунок&nbsp;12.1: Показания двух приборов: гистограммы и эмпирические функции распределения. Среднее и дисперсия почти совпадают, форма разная.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>Задача 10.</strong> Таблица частот и ожидаемые частоты <span class="math inline">\(E_{ij}\)</span> ниже; <span class="math inline">\(\chi^2 = 44{,}2\)</span> при <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(\chi^2_{0{,}95}(5) = 11{,}07\)</span>, <span class="math inline">\(p \approx 2 \cdot 10^{-8}\)</span>. Вывод тот же, что у Колмогорова–Смирнова.</p>
+<p>Проверка: критерии Стьюдента и Фишера, Колмогоров–Смирнов и <span class="math inline">\(\chi^2\)</span> по формуле и через <code>chi2_contingency</code>.</p>
+<div id="s13-t8-check" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Стьюдент:"</span>, stats.ttest_ind(x, y))</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Фишер: F = </span><span class="sc">{:.3f}</span><span class="st">, p = </span><span class="sc">{:.3f}</span><span class="st">"</span>.<span class="bu">format</span>(<span class="op">*</span>f_two_sided(x, y)))</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.ks_2samp(x, y))</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>table <span class="op">=</span> homogeneity_table(x, y, <span class="dv">6</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> np.outer(table.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>), table.<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">0</span>)) <span class="op">/</span> table.<span class="bu">sum</span>()</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(table)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(E)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"chi2 по формуле = </span><span class="sc">{</span>((table <span class="op">-</span> E) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> E)<span class="sc">.</span><span class="bu">sum</span>()<span class="sc">:.2f}</span><span class="ss">;"</span>, stats.chi2_contingency(table)[:<span class="dv">3</span>])</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Стьюдент: TtestResult(statistic=np.float64(0.11929558203260653), pvalue=np.float64(0.9051013743068345), df=np.float64(398.0))
+Фишер: F = 1.049, p = 0.737
+KstestResult(statistic=np.float64(0.20999999999999996), pvalue=np.float64(0.0002829222008740643), statistic_location=np.float64(9.6), statistic_sign=np.int8(-1))
+[[43 16 21 38 46 36]
+ [24 50 46 28 20 32]]
+[[33.5 33.  33.5 33.  33.  34. ]
+ [33.5 33.  33.5 33.  33.  34. ]]
+chi2 по формуле = 44.22; (np.float64(44.22443930082209), np.float64(2.085508577283998e-08), 5)</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="блок-e.-моделирование" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="блок-e.-моделирование"><span class="header-section-number">12.8</span> Блок E. Моделирование</h2>
+<section id="sec-s13-t11" class="level3" data-number="12.8.1">
+<h3 data-number="12.8.1" class="anchored" data-anchor-id="sec-s13-t11"><span class="header-section-number">12.8.1</span> Задача 11</h3>
+<p>1000 раз сгенерируйте две выборки по 50 значений из одного закона <span class="math inline">\(N(10, 4)\)</span> и примените критерий Колмогорова–Смирнова. Какая доля <span class="math inline">\(p\)</span>-значений меньше 0,05?</p>
+</section>
+<section id="sec-s13-t12" class="level3" data-number="12.8.2">
+<h3 data-number="12.8.2" class="anchored" data-anchor-id="sec-s13-t12"><span class="header-section-number">12.8.2</span> Задача 12</h3>
+<p>Выборки как у приборов: <span class="math inline">\(N(10, 4)\)</span> и <span class="math inline">\(8 + Y\)</span>, где <span class="math inline">\(Y \sim \mathrm{Exp}(\lambda)\)</span>, <span class="math inline">\(\lambda = 1/2\)</span> (среднее <span class="math inline">\(1/\lambda = 2\)</span>). Для <span class="math inline">\(n = 25, 50, 100, 200\)</span> оцените по 500 повторениям мощность критерия Стьюдента и критерия Колмогорова–Смирнова и нарисуйте её как функцию <span class="math inline">\(n\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>При <span class="math inline">\(H_0\)</span> доля отвержений около 0,04, не больше <span class="math inline">\(\alpha\)</span>: для дискретной статистики <span class="math inline">\(D\)</span> точный критерий немного консервативен. Мощность критерия Стьюдента остаётся на уровне <span class="math inline">\(\alpha\)</span> при любом <span class="math inline">\(n\)</span>: средние равны, и критерий отвергает <span class="math inline">\(H_0\)</span> лишь случайно. Мощность Колмогорова–Смирнова растёт с <span class="math inline">\(n\)</span> и при <span class="math inline">\(n = 200\)</span> близка к единице (<a href="#fig-s13-power" class="quarto-xref">Рисунок&nbsp;<span>12.2</span></a>).</p>
+<div id="cell-fig-s13-power" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>level <span class="op">=</span> np.mean([</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    stats.ks_2samp(rng.normal(<span class="dv">10</span>, <span class="dv">2</span>, <span class="dv">50</span>), rng.normal(<span class="dv">10</span>, <span class="dv">2</span>, <span class="dv">50</span>)).pvalue <span class="op">&lt;</span> ALPHA</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1000</span>)</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>])</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"доля отвержений при H0 (KS, n = 50): </span><span class="sc">{</span>level<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>sizes <span class="op">=</span> [<span class="dv">25</span>, <span class="dv">50</span>, <span class="dv">100</span>, <span class="dv">200</span>]</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>power <span class="op">=</span> np.zeros((<span class="dv">2</span>, <span class="bu">len</span>(sizes)))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> j, n_ <span class="kw">in</span> <span class="bu">enumerate</span>(sizes):</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">500</span>):</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>        a, b <span class="op">=</span> rng.normal(<span class="dv">10</span>, <span class="dv">2</span>, n_), <span class="dv">8</span> <span class="op">+</span> rng.exponential(<span class="dv">2</span>, n_)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        power[<span class="dv">0</span>, j] <span class="op">+=</span> stats.ttest_ind(a, b).pvalue <span class="op">&lt;</span> ALPHA</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        power[<span class="dv">1</span>, j] <span class="op">+=</span> stats.ks_2samp(a, b).pvalue <span class="op">&lt;</span> ALPHA</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>power <span class="op">/=</span> <span class="dv">500</span></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Стьюдент:"</span>, power[<span class="dv">0</span>], <span class="st">"КС:"</span>, power[<span class="dv">1</span>])</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.5</span>))</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>ax.plot(sizes, power[<span class="dv">0</span>], <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"критерий Стьюдента"</span>)</span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>ax.plot(sizes, power[<span class="dv">1</span>], <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"Колмогоров–Смирнов"</span>)</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>ax.axhline(ALPHA, color<span class="op">=</span><span class="st">"grey"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="ch">\a</span><span class="vs">lpha = 0</span><span class="op">{,}</span><span class="vs">05</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"объём каждой выборки $n$"</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"доля отвержений $H_0$"</span>)</span>
+<span id="cb11-21"><a href="#cb11-21" aria-hidden="true" tabindex="-1"></a>ax.legend()</span>
+<span id="cb11-22"><a href="#cb11-22" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>доля отвержений при H0 (KS, n = 50): 0.037
+Стьюдент: [0.054 0.06  0.03  0.05 ] КС: [0.146 0.248 0.486 0.97 ]</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div id="fig-s13-power" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-s13-power-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="seminar-13_files/figure-html/fig-s13-power-output-2.png" width="672" height="397" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-s13-power-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Рисунок&nbsp;12.2: Доля отвержений H0 для N(10, 4) против 8 + Exp(среднее 2), по 500 повторений на точку.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="какой-критерий-для-какого-вопроса" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="какой-критерий-для-какого-вопроса"><span class="header-section-number">12.9</span> Какой критерий для какого вопроса</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Вопрос</th>
+<th style="text-align: left;">Критерий</th>
+<th style="text-align: left;"><code>scipy.stats</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mu = \mu_0\)</span>?</td>
+<td style="text-align: left;">Стьюдента, одна выборка</td>
+<td style="text-align: left;"><code>ttest_1samp</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\sigma_X^2 = \sigma_Y^2\)</span>?</td>
+<td style="text-align: left;">Фишера</td>
+<td style="text-align: left;">нет, через <code>f.sf</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mu_X = \mu_Y\)</span>?</td>
+<td style="text-align: left;">Стьюдента или Уэлча</td>
+<td style="text-align: left;"><code>ttest_ind(equal_var=...)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">закон задан полностью?</td>
+<td style="text-align: left;">Пирсона, <span class="math inline">\(k - 1\)</span> ст. св.</td>
+<td style="text-align: left;"><code>chisquare</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">закон из семейства с <span class="math inline">\(r\)</span> параметрами?</td>
+<td style="text-align: left;">Пирсона, <span class="math inline">\(k - 1 - r\)</span> ст. св.</td>
+<td style="text-align: left;"><code>chisquare(..., ddof=r)</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">две выборки из одного закона?</td>
+<td style="text-align: left;">Колмогорова–Смирнова</td>
+<td style="text-align: left;"><code>ks_2samp</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">то же, по интервалам или категориям</td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2\)</span> однородности</td>
+<td style="text-align: left;"><code>chi2_contingency</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="задачи-для-самостоятельной-работы" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="задачи-для-самостоятельной-работы"><span class="header-section-number">12.10</span> Задачи для самостоятельной работы</h2>
+<ol type="1">
+<li><p>Оценки за контрольную в двух группах по 60 человек:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">оценка</th>
+<th style="text-align: right;">2</th>
+<th style="text-align: right;">3</th>
+<th style="text-align: right;">4</th>
+<th style="text-align: right;">5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">группа 1</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">группа 2</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">6</td>
+</tr>
+</tbody>
+</table>
+<p>Однородны ли распределения оценок в группах (<span class="math inline">\(\alpha = 0{,}05\)</span>)? Посчитайте вручную, затем сверьте со <code>stats.chi2_contingency</code>.</p></li>
+<li><p>Две выборки: <span class="math inline">\(x\)</span>: 1,2; 2,5; 3,1; 4,0; 5,3 и <span class="math inline">\(y\)</span>: 2,8; 3,9; 4,4; 5,6; 6,1; 7,0. Выпишите в таблицу значения <span class="math inline">\(F_5(t)\)</span> и <span class="math inline">\(G_6(t)\)</span> во всех точках объединённой выборки, найдите <span class="math inline">\(D\)</span> и сравните с <code>stats.ks_2samp</code> (при таких объёмах асимптотическая граница не годится, функция считает точное <span class="math inline">\(p\)</span>).</p></li>
+<li><p>В блокноте проверьте нормальность выборки <code>new</code> так же, как в задаче 7 (5 интервалов равной вероятности).</p></li>
+<li><p>В блокноте повторите задачу 12, заменив второй закон на <span class="math inline">\(N(10, 9)\)</span>: средние равны, дисперсии разные. Добавьте к сравнению критерий Фишера. Какой из трёх критериев мощнее и почему?</p></li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Ответы
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li>Ожидаемые частоты в обеих группах 10, 23, 19, 8; <span class="math inline">\(\chi^2 = 7{,}61\)</span>, <span class="math inline">\(k = (2 - 1)(4 - 1) = 3\)</span>, <span class="math inline">\(\chi^2_{0{,}95}(3) = 7{,}81\)</span>, <span class="math inline">\(p = 0{,}055\)</span>: оснований отвергнуть однородность нет, но вывод на грани.</li>
+<li><span class="math inline">\(D = 0{,}5\)</span> (в точке 5,3: <span class="math inline">\(F_5 = 1\)</span>, <span class="math inline">\(G_6 = 0{,}5\)</span>), точное <span class="math inline">\(p = 0{,}36\)</span>: оснований отвергнуть <span class="math inline">\(H_0\)</span> нет.</li>
+<li>Частоты 9, 11, 6, 5, 9; <span class="math inline">\(\chi^2 = 24/8 = 3{,}0\)</span>, <span class="math inline">\(k = 2\)</span>, <span class="math inline">\(p = 0{,}22\)</span>: с нормальным законом согласуется.</li>
+<li>Стьюдент остаётся на уровне <span class="math inline">\(\alpha\)</span> (средние равны). Мощнее всех критерий Фишера: он проверяет ровно то, чем законы различаются, и для нормальных выборок оптимален. Колмогоров–Смирнов тоже замечает разницу, но медленнее: он ищет любые отличия и платит за общность мощностью.</li>
+</ol>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Скопировано");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Скопировано");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alexshem\.github\.io\/stats-2026\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Прокручиваемый код","output":"Прокручиваемый вывод"};
+  </script>
+<nav class="page-navigation" aria-label="Страница">
+  <div class="nav-page nav-page-previous">
+      <a href="../../seminars/12-two-samples/seminar-12.html" class="pagination-link" aria-label="Семинар 12. Критерии для дисперсий и сравнение двух выборок">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Семинар 12. Критерии для дисперсий и сравнение двух выборок</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../exams/mock-midterm.html" class="pagination-link" aria-label="Пробная контрольная работа по теории вероятностей">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по теории вероятностей</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AlexShem/stats-2026/issues/new" class="toc-action"><i class="bi bi-github"></i>Сообщить о проблеме</a></li></ul></div></div></div></footer></body></html>
