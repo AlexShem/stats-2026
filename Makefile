@@ -38,7 +38,7 @@ publish: all labs  ## собрать всё и выложить на GitHub Page
 	cp -r _output/handouts _output/book/handouts
 	# На сайт идут только заготовки блокнотов; версии с решениями остаются локально
 	mkdir -p _output/book/notebooks
-	find _output/notebooks -name 'lab-*.ipynb' ! -name '*-solutions.ipynb' \
+	find _output/notebooks -maxdepth 1 -name 'lab-*.ipynb' ! -name '*-solutions.ipynb' \
 	  -exec cp {} _output/book/notebooks/ \;
 	$(VENV) quarto publish gh-pages --no-render --no-prompt
 
