@@ -3,7 +3,7 @@
 VENV := uv run
 SEM  := $(wildcard seminars/$(N)-*/seminar-$(N).qmd)
 
-.PHONY: help book preview handout handouts mock all publish clean lint test new
+.PHONY: help book preview handout handouts mock lab labs all publish clean lint test new
 
 help:  ## показать список целей
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/' | expand -t 12
@@ -24,11 +24,22 @@ mock:  ## PDF пробной контрольной: _output/handouts/exams/
 handouts:  ## PDF-раздатки всех семинаров: _output/handouts/
 	$(VENV) quarto render --profile handout --to pdf
 
+lab:  ## блокноты лабораторной (заготовки и решения): make lab N=13 → _output/notebooks/
+	@test -f labs/lab-$(N).py || { echo "Нет labs/lab-$(N).py"; exit 1; }
+	$(VENV) python -m mephi_stats.notebooks labs/lab-$(N).py
+
+labs:  ## блокноты всех лабораторных
+	@for f in labs/lab-*.py; do $(VENV) python -m mephi_stats.notebooks $$f || exit 1; done
+
 all: book handouts  ## книга и все раздатки
 
-publish: all  ## собрать всё и выложить на GitHub Pages (ветка gh-pages)
-	rm -rf _output/book/handouts
+publish: all labs  ## собрать всё и выложить на GitHub Pages (ветка gh-pages)
+	rm -rf _output/book/handouts _output/book/notebooks
 	cp -r _output/handouts _output/book/handouts
+	# На сайт идут только заготовки блокнотов; версии с решениями остаются локально
+	mkdir -p _output/book/notebooks
+	find _output/notebooks -name 'lab-*.ipynb' ! -name '*-solutions.ipynb' \
+	  -exec cp {} _output/book/notebooks/ \;
 	$(VENV) quarto publish gh-pages --no-render --no-prompt
 
 new:  ## новый семинар из шаблона и ветки: make new N=03 SLUG=random-variables
