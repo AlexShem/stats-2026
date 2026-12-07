@@ -16,13 +16,14 @@ from mephi_stats.schedule import (
 TUESDAY = 1
 
 
-def test_sixteen_classes_one_midterm_none_postponed():
+def test_sixteen_classes_two_midterms_none_postponed():
     assert len(TUESDAYS) == 16
     assert POSTPONED == []
     assert len(CLASS_DATES) == 16
     assert all(d.weekday() == TUESDAY for d in TUESDAYS)
     assert set(MIDTERMS) <= set(CLASS_DATES)
-    assert len(SEMINAR_DATES) == len(CLASS_DATES) - len(MIDTERMS) == 15
+    assert len(MIDTERMS) == 2
+    assert len(SEMINAR_DATES) == len(CLASS_DATES) - len(MIDTERMS) == 14
 
 
 def test_only_rescheduled_dates_leave_tuesday():
@@ -48,12 +49,22 @@ def test_midterm_3_november_and_20_october_made_up_20_november():
     assert seminar_date(9) == dt.date(2026, 11, 17)
     assert seminar_date(10) == dt.date(2026, 11, 20)
     assert seminar_date(11) == dt.date(2026, 11, 24)
-    assert seminar_date(15) == dt.date(2026, 12, 22)
+    assert seminar_date(12) == dt.date(2026, 12, 1)
+
+
+def test_december_lab_midterm_and_friday_final_seminar():
+    # 8 декабря лабораторная (семинар 13), 15 декабря контрольная по статистике
+    # (номера нет), последнее занятие перенесено с 22 на пятницу 18 декабря.
+    assert seminar_date(13) == dt.date(2026, 12, 8)
+    assert dt.date(2026, 12, 15) in MIDTERMS
+    assert RESCHEDULED[dt.date(2026, 12, 22)] == dt.date(2026, 12, 18)
+    assert dt.date(2026, 12, 22) not in CLASS_DATES
+    assert seminar_date(14) == dt.date(2026, 12, 18)
 
 
 def test_semester_boundaries():
     assert SEMINAR_DATES[0] == dt.date(2026, 9, 8)
-    assert SEMINAR_DATES[-1] == dt.date(2026, 12, 22)
+    assert SEMINAR_DATES[-1] == dt.date(2026, 12, 18)
 
 
 def test_seminar_03_falls_on_22_september():

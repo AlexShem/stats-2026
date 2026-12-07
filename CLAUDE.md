@@ -15,17 +15,20 @@ statements, figure labels, axis titles, and captions are Russian. Code
 identifiers, file names, and directory slugs stay in Latin script. Comments in
 code are Russian, matching the surrounding style.
 
-Schedule: Tuesdays, 2026-09-08 through 2026-12-22, 16 planned slots. The
+Schedule: Tuesdays, 2026-09-08 through 2026-12-18, 16 planned slots. The
 series started a week after the calendar start of the semester, so seminar 3
 falls on 2026-09-22. Seminar 6 moved to Fri 2026-10-09. The 2026-10-20 slot was
 moved to Fri 2026-11-06, did not take place there, and was made up on
-Fri 2026-11-20 (`RESCHEDULED`; `POSTPONED` is now empty). The probability
-midterm is held on Tue 2026-11-03. A midterm is a class but not a seminar: no
-seminar chapter, no seminar number (`MIDTERMS`). So there are 16 classes
-(`CLASS_DATES`) and 15 seminars (`SEMINAR_DATES`), numbered in date order:
-seminar 7 is 2026-10-27, seminar 8 is 2026-11-10, seminar 9 is 2026-11-17,
-seminar 10 is Fri 2026-11-20, seminars 11–15 are the Tuesdays 2026-11-24
-through 2026-12-22. The practice midterm («пробная
+Fri 2026-11-20; the 2026-12-22 slot moved to Fri 2026-12-18 (`RESCHEDULED`;
+`POSTPONED` is empty). Two midterms: probability on Tue 2026-11-03, statistics
+on Tue 2026-12-15 (students who missed the first write a combined
+probability + statistics variant that day). A midterm is a class but not a
+seminar: no seminar chapter, no seminar number (`MIDTERMS`). So there are 16
+classes (`CLASS_DATES`) and 14 seminars (`SEMINAR_DATES`), numbered in date
+order: seminar 7 is 2026-10-27, seminar 8 is 2026-11-10, seminar 9 is
+2026-11-17, seminar 10 is Fri 2026-11-20, seminars 11–13 are the Tuesdays
+2026-11-24 through 2026-12-08 (13 is a live-coding lab), seminar 14 is
+Fri 2026-12-18 (extra topics: Markov chains, reinforcement learning). The practice midterm («пробная
 контрольная») is a book chapter in `exams/`; the real variants and their key
 live only in the gitignored `midterm/` (the repo is public). The dates are generated, not hand-maintained: see
 `src/mephi_stats/schedule.py`; the chapters' own `date:` fields must agree
