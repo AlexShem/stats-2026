@@ -35,6 +35,7 @@ book:
     - seminars/12-two-samples/seminar-12.qmd
     - seminars/13-stats-lab/seminar-13.qmd
     - exams/mock-midterm.qmd
+    - exams/mock-midterm-stats.qmd
   appendices:
     - appendices/how-to-lie.qmd
 
