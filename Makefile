@@ -18,8 +18,9 @@ handout:  ## PDF-раздатка одного семинара: make handout N=
 	@test -n "$(SEM)" || { echo "Нет семинара с N=$(N)"; exit 1; }
 	$(VENV) quarto render $(SEM) --profile handout --to pdf
 
-mock:  ## PDF пробной контрольной: _output/handouts/exams/
+mock:  ## PDF пробных контрольных: _output/handouts/exams/
 	$(VENV) quarto render exams/mock-midterm.qmd --profile handout --to pdf
+	$(VENV) quarto render exams/mock-midterm-stats.qmd --profile handout --to pdf
 
 handouts:  ## PDF-раздатки всех семинаров: _output/handouts/
 	$(VENV) quarto render --profile handout --to pdf
