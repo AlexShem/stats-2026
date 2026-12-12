@@ -1,0 +1,3575 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Пробная контрольная работа по статистике – Теория вероятностей и математическая статистика</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../appendices/how-to-lie.html" rel="next">
+<link href="../exams/mock-midterm.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-255a521137d2ca2477ce4f3c3dfd3e7c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Поиск не дал результатов",
+    "search-matching-documents-text": "Результаты поиска",
+    "search-copy-link-title": "Скопировать ссылку",
+    "search-hide-matches-text": "Скрыть дополнительные результаты",
+    "search-more-match-text": "дополнительный результат в этом документе",
+    "search-more-matches-text": "дополнительных результата(-ов) в этом документе",
+    "search-clear-button-title": "Очистить",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Отменить",
+    "search-submit-button-title": "Найти",
+    "search-label": "Поиск"
+  }
+}</script>
+<script>
+window.MathJax = {
+  tex: {
+    macros: {
+      E: "\\mathrm{E}",
+      Var: "\\mathrm{Var}",
+      Prob: "\\mathbb{P}",
+      Cov: "\\mathrm{cov}",
+      indep: "\\perp\\!\\!\\!\\perp"
+    }
+  }
+};
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Панель инструментов">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Переключить боковую панель навигации" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Путь"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../exams/mock-midterm-stats.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по статистике</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Поиск" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Сайт">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Теория вероятностей и математическая статистика</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AlexShem/stats-2026/" title="Исходный код" class="quarto-navigation-tool px-1" aria-label="Исходный код"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Поиск"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">О книге</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/01-addition-multiplication/seminar-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Семинар 1. Теоремы сложения и умножения вероятностей</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/02-discrete-random-variables/seminar-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Семинар 2. Дискретные случайные величины: биномиальный закон и закон Пуассона</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/03-continuous-random-variables/seminar-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Семинар 3. Непрерывные случайные величины</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/04-exponential-distribution/seminar-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Семинар 4. Показательное распределение</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/05-two-random-variables/seminar-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Семинар 5. Системы двух случайных величин</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/07-normal-plane-functions/seminar-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Семинар 7. Нормальный закон на плоскости. Функции случайных величин</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/08-lln-clt-sample/seminar-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Семинар 8. Закон больших чисел и ЦПТ. Выборка и её описание</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/09-point-estimates/seminar-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Семинар 9. Точечные оценки. Метод наибольшего правдоподобия и метод моментов</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/10-interval-estimates/seminar-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Семинар 10. Интервальные оценки</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/11-hypothesis-testing/seminar-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Семинар 11. Проверка статистических гипотез</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/12-two-samples/seminar-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Семинар 12. Критерии для дисперсий и сравнение двух выборок</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../seminars/13-stats-lab/seminar-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Семинар 13. Лабораторная: статистика на Python и однородность двух выборок</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exams/mock-midterm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по теории вероятностей</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../exams/mock-midterm-stats.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по статистике</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Приложения</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/how-to-lie.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Как лгать при помощи статистики</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Содержание</h2>
+   
+  <ul>
+  <li><a href="#sec-mock2-code" id="toc-sec-mock2-code" class="nav-link active" data-scroll-target="#sec-mock2-code"><span class="header-section-number">14.1</span> Код для этой главы</a></li>
+  <li><a href="#как-устроена-контрольная" id="toc-как-устроена-контрольная" class="nav-link" data-scroll-target="#как-устроена-контрольная"><span class="header-section-number">14.2</span> Как устроена контрольная</a></li>
+  <li><a href="#задачи" id="toc-задачи" class="nav-link" data-scroll-target="#задачи"><span class="header-section-number">14.3</span> Задачи</a>
+  <ul class="collapse">
+  <li><a href="#sec-mock2-t1" id="toc-sec-mock2-t1" class="nav-link" data-scroll-target="#sec-mock2-t1"><span class="header-section-number">14.3.1</span> Задача 1</a></li>
+  <li><a href="#sec-mock2-t2" id="toc-sec-mock2-t2" class="nav-link" data-scroll-target="#sec-mock2-t2"><span class="header-section-number">14.3.2</span> Задача 2</a></li>
+  <li><a href="#sec-mock2-t3" id="toc-sec-mock2-t3" class="nav-link" data-scroll-target="#sec-mock2-t3"><span class="header-section-number">14.3.3</span> Задача 3</a></li>
+  <li><a href="#sec-mock2-t4" id="toc-sec-mock2-t4" class="nav-link" data-scroll-target="#sec-mock2-t4"><span class="header-section-number">14.3.4</span> Задача 4</a></li>
+  <li><a href="#sec-mock2-t5" id="toc-sec-mock2-t5" class="nav-link" data-scroll-target="#sec-mock2-t5"><span class="header-section-number">14.3.5</span> Задача 5</a></li>
+  </ul></li>
+  <li><a href="#sec-mock2-tables" id="toc-sec-mock2-tables" class="nav-link" data-scroll-target="#sec-mock2-tables"><span class="header-section-number">14.4</span> Таблицы</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/AlexShem/stats-2026/issues/new" class="toc-action"><i class="bi bi-github"></i>Сообщить о проблеме</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по статистике</span></h1>
+<p class="subtitle lead">Теория вероятностей и математическая статистика · НИЯУ МИФИ</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Дата публикации</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">15 декабря 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../handouts/exams/mock-midterm-stats.pdf">Скачать PDF пробного варианта</a></p>
+<section id="sec-mock2-code" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-mock2-code"><span class="header-section-number">14.1</span> Код для этой главы</h2>
+<p>Все импорты и функции, которые используются в проверках и таблицах, собраны в одной ячейке. Выполните её первой. Остальные ячейки опираются на неё.</p>
+<div id="mock2-setup" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sympy <span class="im">as</span> sp</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> math <span class="im">import</span> sqrt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> IPython.display <span class="im">import</span> Markdown</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Оформление графиков: шрифт с кириллицей и палитра, различимая при печати</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>PALETTE <span class="op">=</span> [<span class="st">"#0b5394"</span>, <span class="st">"#b45309"</span>, <span class="st">"#2e7d32"</span>, <span class="st">"#7b1fa2"</span>, <span class="st">"#c62828"</span>, <span class="st">"#00838f"</span>]</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"font.family"</span>: <span class="st">"sans-serif"</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"font.sans-serif"</span>: [<span class="st">"DejaVu Sans"</span>, <span class="st">"Liberation Sans"</span>, <span class="st">"Noto Sans"</span>, <span class="st">"sans-serif"</span>],</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.unicode_minus"</span>: <span class="va">False</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>PALETTE),</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.grid"</span>: <span class="va">True</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"grid.alpha"</span>: <span class="fl">0.3</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.dpi"</span>: <span class="dv">110</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.constrained_layout.use"</span>: <span class="va">True</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Генератор случайных чисел с фиксированным зерном: результаты воспроизводимы</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">2026</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Символьные переменные для задачи 2</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>x, u, theta <span class="op">=</span> sp.symbols(<span class="st">"x u theta"</span>, positive<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ru(value, digits):</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Число с заданным числом знаков после запятой и десятичной запятой."""</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>value<span class="sc">:.</span>{digits}f<span class="sc">}</span><span class="ss">"</span>.replace(<span class="st">"."</span>, <span class="st">","</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> table(rows):</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Таблица pandas в виде Markdown без пересчёта чисел."""</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Markdown(pd.DataFrame(rows).to_markdown(index<span class="op">=</span><span class="va">False</span>, disable_numparse<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> phi_table():</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Таблица Phi(x) = P(Z &lt;= x), Z ~ N(0, 1): строки 0,0 … 3,0, столбцы сотые 0 … 9."""</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">31</span>):</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        row <span class="op">=</span> {<span class="st">"$x$"</span>: ru(i <span class="op">/</span> <span class="dv">10</span>, <span class="dv">1</span>)}</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>            row[<span class="bu">str</span>(j)] <span class="op">=</span> ru(stats.norm.cdf(i <span class="op">/</span> <span class="dv">10</span> <span class="op">+</span> j <span class="op">/</span> <span class="dv">100</span>), <span class="dv">4</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        rows.append(row)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> table(rows)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> t_table():</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Квантили t_p(k) закона Стьюдента; последняя строка: квантили z_p закона N(0, 1)."""</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    levels <span class="op">=</span> (<span class="fl">0.9</span>, <span class="fl">0.95</span>, <span class="fl">0.975</span>, <span class="fl">0.99</span>, <span class="fl">0.995</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">31</span>)) <span class="op">+</span> [<span class="dv">40</span>, <span class="dv">60</span>, <span class="dv">120</span>]:</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"$k$"</span>: <span class="bu">str</span>(k)} <span class="op">|</span> {ru(p, <span class="dv">3</span>).rstrip(<span class="st">"0"</span>): ru(stats.t.ppf(p, k), <span class="dv">3</span>) <span class="cf">for</span> p <span class="kw">in</span> levels})</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    rows.append({<span class="st">"$k$"</span>: <span class="st">"$</span><span class="ch">\\</span><span class="st">infty$ ($z_p$)"</span>} <span class="op">|</span> {ru(p, <span class="dv">3</span>).rstrip(<span class="st">"0"</span>): ru(stats.norm.ppf(p), <span class="dv">3</span>) <span class="cf">for</span> p <span class="kw">in</span> levels})</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> table(rows)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> chi2_table():</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Квантили chi2_p(k) закона хи-квадрат для k = 1 … 30."""</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    levels <span class="op">=</span> (<span class="fl">0.005</span>, <span class="fl">0.01</span>, <span class="fl">0.025</span>, <span class="fl">0.05</span>, <span class="fl">0.1</span>, <span class="fl">0.9</span>, <span class="fl">0.95</span>, <span class="fl">0.975</span>, <span class="fl">0.99</span>, <span class="fl">0.995</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">31</span>):</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"$k$"</span>: <span class="bu">str</span>(k)} <span class="op">|</span> {ru(p, <span class="dv">3</span>).rstrip(<span class="st">"0"</span>): ru(stats.chi2.ppf(p, k), <span class="dv">3</span>) <span class="cf">for</span> p <span class="kw">in</span> levels})</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> table(rows)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f_table(p):</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Квантили f_p(k1, k2) закона Фишера: столбцы k1 (числитель), строки k2 (знаменатель)."""</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    k1s <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>)) <span class="op">+</span> [<span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">20</span>]</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    k2s <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">21</span>)) <span class="op">+</span> [<span class="dv">22</span>, <span class="dv">24</span>, <span class="dv">26</span>, <span class="dv">28</span>, <span class="dv">30</span>, <span class="dv">40</span>]</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> []</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> k2 <span class="kw">in</span> k2s:</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>        rows.append({<span class="st">"$k_2 </span><span class="ch">\\</span><span class="st">backslash k_1$"</span>: <span class="bu">str</span>(k2)} <span class="op">|</span> {<span class="bu">str</span>(k1): ru(stats.f.ppf(p, k1, k2), <span class="dv">2</span>) <span class="cf">for</span> k1 <span class="kw">in</span> k1s})</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> table(rows)</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> compare(name, a, b, labels<span class="op">=</span>(<span class="st">"по формуле"</span>, <span class="st">"проверка"</span>)):</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Печатает два значения одной величины рядом, с подписями labels."""</span></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">:&gt;22}</span><span class="ss">:  </span><span class="sc">{</span>labels[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>a<span class="sc">:10.4f}</span><span class="ss">   </span><span class="sc">{</span>labels[<span class="dv">1</span>]<span class="sc">}</span><span class="ss"> </span><span class="sc">{</span>b<span class="sc">:10.4f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="как-устроена-контрольная" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="как-устроена-контрольная"><span class="header-section-number">14.2</span> Как устроена контрольная</h2>
+<p>Контрольная работа по статистике проходит <strong>во вторник 15 декабря</strong> и длится <strong>80 минут</strong>. Этот пробный вариант устроен так же, как настоящий: те же темы, тот же объём, сопоставимая трудность. Решите его за 80 минут, не подглядывая в решения, и только потом сверьтесь.</p>
+<ul>
+<li><p><strong>Темы:</strong> семинары 8–12 (лабораторная, семинар 13, не входит). Пять задач, по одной на каждую линию:</p>
+<ol type="1">
+<li>выборка: статистический ряд, эмпирическая функция распределения, <span class="math inline">\(\bar x\)</span>, <span class="math inline">\(\hat\sigma^2\)</span>, <span class="math inline">\(s^2\)</span>, медиана и мода;</li>
+<li>метод наибольшего правдоподобия: оценка параметра, её значение по выборке, несмещённость;</li>
+<li>доверительные интервалы для <span class="math inline">\(\mu\)</span> (по Стьюденту) и для <span class="math inline">\(\sigma\)</span> (по <span class="math inline">\(\chi^2\)</span>), объём выборки для заданной точности;</li>
+<li>проверка гипотезы о среднем при известном <span class="math inline">\(\sigma\)</span>: двусторонняя и односторонняя <span class="math inline">\(H_1\)</span>, <span class="math inline">\(p\)</span>-значение, связь с доверительным интервалом;</li>
+<li>две выборки: равенство дисперсий по критерию Фишера, затем сравнение средних по критерию Стьюдента.</li>
+</ol></li>
+<li><p><strong>Баллы:</strong> всего 20; за каждый пункт задачи балл указан в условии. Оценивается решение, а не только ответ: верный ход с арифметической ошибкой получает большую часть балла, ответ без решения не засчитывается. Ошибка, перенесённая в следующий пункт, второй раз не штрафуется.</p></li>
+<li><p><strong>Оценка</strong> по 10-балльной шкале: половина набранных баллов, округлённая до целого (половина округляется вверх), но не меньше 1.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Баллы</th>
+<th style="text-align: center;">19–20</th>
+<th style="text-align: center;">17–18,5</th>
+<th style="text-align: center;">15–16,5</th>
+<th style="text-align: center;">13–14,5</th>
+<th style="text-align: center;">11–12,5</th>
+<th style="text-align: center;">9–10,5</th>
+<th style="text-align: center;">7–8,5</th>
+<th style="text-align: center;">5–6,5</th>
+<th style="text-align: center;">3–4,5</th>
+<th style="text-align: center;">0–2,5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Оценка</strong></td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table></li>
+<li><p><strong>Разрешено:</strong> калькулятор (непрограммируемый), один лист A4 со своими формулами и таблицы, которые выдаём мы: <span class="math inline">\(\Phi\)</span>, квантили законов Стьюдента, <span class="math inline">\(\chi^2\)</span> и Фишера (те же, что в конце этого варианта).</p></li>
+<li><p><strong>Кто не писал контрольную 3 ноября,</strong> пишет 15 декабря отдельный вариант из семи задач за те же 80 минут. Три задачи по теории вероятностей устроены как задачи 1, 3 и 5 <a href="../exams/mock-midterm.html">пробной контрольной по теории вероятностей</a> (без условного закона в задаче о паре величин). Четыре задачи по статистике устроены как задачи 2–5 этого варианта; в задаче на интервал <span class="math inline">\(\bar x\)</span> и <span class="math inline">\(s\)</span> нужно сначала найти по выборке. Всего 28 баллов, оценка одна: баллы, умноженные на <span class="math inline">\(10/28\)</span> и округлённые так же.</p></li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Уведомление
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Обозначения.</strong> <span class="math inline">\(\Phi(x) = \Prob(Z \leqslant x)\)</span> есть функция распределения <span class="math inline">\(Z \sim N(0, 1)\)</span>, <span class="math inline">\(\Phi(0) = 0{,}5\)</span>. <strong>Квантиль</strong> уровня <span class="math inline">\(p\)</span> оставляет <strong>слева</strong> вероятность <span class="math inline">\(p\)</span>: <span class="math inline">\(\Phi(z_p) = p\)</span>; так же <span class="math inline">\(t_p(k)\)</span>, <span class="math inline">\(\chi^2_p(k)\)</span>, <span class="math inline">\(f_p(k_1, k_2)\)</span>. Все таблицы в конце варианта дают квантили по уровню <span class="math inline">\(p\)</span>. У лектора и в задачнике границы критической области записаны иначе:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Здесь</th>
+<th style="text-align: left;">Лектор</th>
+<th style="text-align: left;">Гмурман</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\Phi(x) = \Prob(Z \leqslant x)\)</span></td>
+<td style="text-align: left;">функция Лапласа, <span class="math inline">\(\Phi(0) = 0\)</span></td>
+<td style="text-align: left;">функция Лапласа</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(z_{1-\alpha/2}\)</span>, <span class="math inline">\(z_{1-\alpha}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(K_{\text{кр}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(u_{\text{кр}}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t_{1-\alpha/2}(k)\)</span>, <span class="math inline">\(t_{1-\alpha}(k)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t_{\text{кр}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t_{\text{двуст.кр}}(\alpha; k)\)</span>, <span class="math inline">\(t_{\text{правост.кр}}(\alpha; k)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\chi^2_p(k)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{\text{кр}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{\text{кр}}(1 - p; k)\)</span>: вероятность справа</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_p(k_1, k_2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F_{\text{кр}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F_{\text{кр}}(1 - p; k_1, k_2)\)</span>: вероятность справа</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar x\)</span>, <span class="math inline">\(\hat\sigma^2\)</span>, <span class="math inline">\(s^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bar x_{\text{в}}\)</span>, <span class="math inline">\(D_{\text{в}}\)</span>, <span class="math inline">\(s^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bar x_{\text{в}}\)</span>, <span class="math inline">\(D_{\text{в}}\)</span>, <span class="math inline">\(s^2\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\hat F_n(x)\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(F^*(x)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span>, <span class="math inline">\(\hat\theta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\theta\)</span>, <span class="math inline">\(\theta^*\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\Theta\)</span>, <span class="math inline">\(\Theta^*\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\E X\)</span>, <span class="math inline">\(\Var X\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(M[X]\)</span>, <span class="math inline">\(D[X]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(M(X)\)</span>, <span class="math inline">\(D(X)\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section id="задачи" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="задачи"><span class="header-section-number">14.3</span> Задачи</h2>
+<section id="sec-mock2-t1" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="sec-mock2-t1"><span class="header-section-number">14.3.1</span> Задача 1</h3>
+<p>В течение 10 минут записывали число звонков, поступивших в справочную службу за каждую минуту: <span class="math display">\[
+4,\ 7,\ 5,\ 3,\ 4,\ 8,\ 4,\ 6,\ 5,\ 4.
+\]</span></p>
+<p>а) Записать вариационный ряд и статистический ряд (варианты, частоты, относительные частоты) <em>(0,5 балла)</em>.</p>
+<p>б) Найти эмпирическую функцию распределения <span class="math inline">\(\hat F_n(x)\)</span>. Оценить по ней вероятность того, что за минуту поступит не больше 5 звонков <em>(1 балл)</em>.</p>
+<p>в) Найти выборочное среднее <span class="math inline">\(\bar x\)</span>, выборочную дисперсию <span class="math inline">\(\hat\sigma^2\)</span> и исправленную дисперсию <span class="math inline">\(s^2\)</span> <em>(1 балл)</em>.</p>
+<p>г) Найти медиану и моду выборки <em>(0,5 балла)</em>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>а) Вариационный ряд (выборка по возрастанию): <span class="math inline">\(3,\ 4,\ 4,\ 4,\ 4,\ 5,\ 5,\ 6,\ 7,\ 8\)</span>. Статистический ряд, <span class="math inline">\(n = 10\)</span>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n_i\)</span></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(w_i = n_i/n\)</span></td>
+<td style="text-align: center;">0,1</td>
+<td style="text-align: center;">0,4</td>
+<td style="text-align: center;">0,2</td>
+<td style="text-align: center;">0,1</td>
+<td style="text-align: center;">0,1</td>
+<td style="text-align: center;">0,1</td>
+</tr>
+</tbody>
+</table>
+<p>Контроль: <span class="math inline">\(\sum n_i = 10\)</span>, <span class="math inline">\(\sum w_i = 1\)</span>.</p>
+<p>б) <span class="math inline">\(\hat F_n(x)\)</span> есть доля наблюдений, не больших <span class="math inline">\(x\)</span>; в каждой варианте она прыгает на <span class="math inline">\(w_i\)</span>: <span class="math display">\[
+\hat F_n(x) = \begin{cases}
+0, &amp; x &lt; 3,\\
+0{,}1, &amp; 3 \leqslant x &lt; 4,\\
+0{,}5, &amp; 4 \leqslant x &lt; 5,\\
+0{,}7, &amp; 5 \leqslant x &lt; 6,\\
+0{,}8, &amp; 6 \leqslant x &lt; 7,\\
+0{,}9, &amp; 7 \leqslant x &lt; 8,\\
+1, &amp; x \geqslant 8.
+\end{cases}
+\]</span> <span class="math inline">\(\Prob(X \leqslant 5) \approx \hat F_n(5) = 0{,}7\)</span>.</p>
+<p>в) <span class="math inline">\(\bar x = \frac{1}{10}(3 + 4 \cdot 4 + 2 \cdot 5 + 6 + 7 + 8) = \frac{50}{10} = 5\)</span>. Отклонения вариант от среднего: <span class="math inline">\(-2,\ -1,\ 0,\ 1,\ 2,\ 3\)</span>, поэтому <span class="math display">\[
+\sum n_i (x_i - \bar x)^2 = 1 \cdot 4 + 4 \cdot 1 + 2 \cdot 0 + 1 \cdot 1 + 1 \cdot 4 + 1 \cdot 9 = 22,
+\]</span> <span class="math display">\[
+\hat\sigma^2 = \frac{22}{10} = 2{,}2, \qquad s^2 = \frac{22}{9} \approx 2{,}444.
+\]</span></p>
+<p>г) <span class="math inline">\(n = 10\)</span> чётно: медиана есть полусумма пятого и шестого элементов вариационного ряда, <span class="math inline">\((4 + 5)/2 = 4{,}5\)</span>. Мода есть варианта с наибольшей частотой: 4.</p>
+<p><strong>Ответ:</strong> <span class="math inline">\(\hat F_n(5) = 0{,}7\)</span>; <span class="math inline">\(\bar x = 5\)</span>, <span class="math inline">\(\hat\sigma^2 = 2{,}2\)</span>, <span class="math inline">\(s^2 \approx 2{,}444\)</span>; медиана <span class="math inline">\(4{,}5\)</span>, мода <span class="math inline">\(4\)</span>.</p>
+<p>Проверка: те же величины функциями <code>numpy</code>.</p>
+<div id="mock2-t1-check" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>calls <span class="op">=</span> np.array([<span class="dv">4</span>, <span class="dv">7</span>, <span class="dv">5</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">5</span>, <span class="dv">4</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>values, counts <span class="op">=</span> np.unique(calls, return_counts<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"варианты:"</span>, values, <span class="st">" частоты:"</span>, counts, <span class="st">" F_n:"</span>, np.cumsum(counts) <span class="op">/</span> <span class="bu">len</span>(calls))</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"среднее </span><span class="sc">{</span>calls<span class="sc">.</span>mean()<span class="sc">}</span><span class="ss">, sigma^2 </span><span class="sc">{</span>calls<span class="sc">.</span>var()<span class="sc">:.4f}</span><span class="ss">, s^2 </span><span class="sc">{</span>calls<span class="sc">.</span>var(ddof<span class="op">=</span><span class="dv">1</span>)<span class="sc">:.4f}</span><span class="ss">, "</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"медиана </span><span class="sc">{</span>np<span class="sc">.</span>median(calls)<span class="sc">}</span><span class="ss">, мода </span><span class="sc">{</span>values[counts.argmax()]<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>варианты: [3 4 5 6 7 8]  частоты: [1 4 2 1 1 1]  F_n: [0.1 0.5 0.7 0.8 0.9 1. ]
+среднее 5.0, sigma^2 2.2000, s^2 2.4444, медиана 4.5, мода 4</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Взять медианой средний элемент исходной записи, а не вариационного ряда: медиану ищут только после упорядочивания выборки.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-mock2-t2" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="sec-mock2-t2"><span class="header-section-number">14.3.2</span> Задача 2</h3>
+<p>Случайная величина <span class="math inline">\(X\)</span> подчинена закону Рэлея с плотностью <span class="math display">\[
+f(x; \theta) = \frac{x}{\theta}\,e^{-x^2/(2\theta)}, \quad x &gt; 0,
+\]</span> где <span class="math inline">\(\theta &gt; 0\)</span> есть неизвестный параметр. Можно пользоваться тем, что <span class="math inline">\(\int_0^\infty u^k e^{-u}\,du = k!\)</span>.</p>
+<p>а) Найти по выборке <span class="math inline">\(x_1, \dots, x_n\)</span> оценку наибольшего правдоподобия <span class="math inline">\(\hat\theta\)</span> <em>(2 балла)</em>.</p>
+<p>б) Вычислить <span class="math inline">\(\hat\theta\)</span> по выборке <span class="math inline">\(1,\ 2,\ 3,\ 1,\ 3\)</span> <em>(0,5 балла)</em>.</p>
+<p>в) Является ли <span class="math inline">\(\hat\theta\)</span> несмещённой оценкой <span class="math inline">\(\theta\)</span>? <em>(1,5 балла)</em></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>а) Функция правдоподобия и её логарифм: <span class="math display">\[
+L(\theta) = \prod_{i=1}^{n} \frac{x_i}{\theta}\,e^{-x_i^2/(2\theta)}, \qquad
+\ell(\theta) = \ln L(\theta) = \sum \ln x_i - n\ln\theta - \frac{1}{2\theta}\sum x_i^2 .
+\]</span> Уравнение правдоподобия: <span class="math display">\[
+\ell'(\theta) = -\frac{n}{\theta} + \frac{1}{2\theta^2}\sum x_i^2 = 0
+\quad\Longrightarrow\quad
+\hat\theta = \frac{1}{2n}\sum_{i=1}^{n} x_i^2 .
+\]</span> Это максимум: <span class="math inline">\(\ell''(\theta) = \frac{n}{\theta^2} - \frac{1}{\theta^3}\sum x_i^2\)</span>, и при <span class="math inline">\(\sum x_i^2 = 2n\hat\theta\)</span> получаем <span class="math inline">\(\ell''(\hat\theta) = \frac{n}{\hat\theta^2} - \frac{2n}{\hat\theta^2} = -\frac{n}{\hat\theta^2} &lt; 0\)</span>.</p>
+<p>б) <span class="math inline">\(\sum x_i^2 = 1 + 4 + 9 + 1 + 9 = 24\)</span>, <span class="math inline">\(\hat\theta = 24/10 = 2{,}4\)</span>.</p>
+<p>в) Наблюдения распределены как <span class="math inline">\(X\)</span>, поэтому <span class="math inline">\(\E\hat\theta = \frac{1}{2n}\sum \E X_i^2 = \frac12\E X^2\)</span>. Найдём <span class="math inline">\(\E X^2\)</span> заменой <span class="math inline">\(u = x^2/(2\theta)\)</span>, <span class="math inline">\(du = x\,dx/\theta\)</span>, <span class="math inline">\(x^2 = 2\theta u\)</span>: <span class="math display">\[
+\E X^2 = \int_0^\infty x^2 \cdot \frac{x}{\theta}\,e^{-x^2/(2\theta)}\,dx
+= \int_0^\infty 2\theta u\, e^{-u}\,du = 2\theta \cdot 1! = 2\theta .
+\]</span> Значит, <span class="math inline">\(\E\hat\theta = \frac12 \cdot 2\theta = \theta\)</span> при любом <span class="math inline">\(\theta\)</span> и любом <span class="math inline">\(n\)</span>: оценка <strong>несмещённая</strong>.</p>
+<p><strong>Ответ:</strong> <span class="math inline">\(\hat\theta = \frac{1}{2n}\sum x_i^2\)</span>; по выборке <span class="math inline">\(2{,}4\)</span>; несмещённая.</p>
+<p>Проверка: интеграл символьно и среднее <span class="math inline">\(\hat\theta\)</span> по <span class="math inline">\(10^5\)</span> смоделированным выборкам объёма 5 при <span class="math inline">\(\theta = 2{,}4\)</span>. В <code>numpy</code> закон Рэлея задан параметром <span class="math inline">\(\sqrt\theta\)</span>.</p>
+<div id="mock2-t2-check" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>density <span class="op">=</span> x <span class="op">/</span> theta <span class="op">*</span> sp.exp(<span class="op">-</span>x<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> theta))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"E X^2 ="</span>, sp.simplify(sp.integrate(x<span class="op">**</span><span class="dv">2</span> <span class="op">*</span> density, (x, <span class="dv">0</span>, sp.oo))))</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"theta_hat по выборке:"</span>, (np.array([<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>, <span class="dv">3</span>]) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>() <span class="op">/</span> (<span class="dv">2</span> <span class="op">*</span> <span class="dv">5</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>draws <span class="op">=</span> rng.rayleigh(scale<span class="op">=</span>sqrt(<span class="fl">2.4</span>), size<span class="op">=</span>(<span class="dv">10</span><span class="op">**</span><span class="dv">5</span>, <span class="dv">5</span>))</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>compare(<span class="st">"E theta_hat"</span>, <span class="fl">2.4</span>, (draws<span class="op">**</span><span class="dv">2</span>).<span class="bu">sum</span>(axis<span class="op">=</span><span class="dv">1</span>).mean() <span class="op">/</span> <span class="dv">10</span>, (<span class="st">"theta"</span>, <span class="st">"симуляция"</span>))</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>E X^2 = 2*theta
+theta_hat по выборке: 2.4
+           E theta_hat:  theta     2.4000   симуляция     2.3943</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Дифференцировать <span class="math inline">\(L\)</span>, а не <span class="math inline">\(\ell\)</span>, и запутаться в произведении; или забыть множитель <span class="math inline">\(x_i\)</span> в <span class="math inline">\(\ell\)</span>. Он от <span class="math inline">\(\theta\)</span> не зависит и при дифференцировании пропадает, но <span class="math inline">\(\ell\)</span> без него записана неверно.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-mock2-t3" class="level3" data-number="14.3.3">
+<h3 data-number="14.3.3" class="anchored" data-anchor-id="sec-mock2-t3"><span class="header-section-number">14.3.3</span> Задача 3</h3>
+<p>По 16 измерениям диаметра вала, распределённого нормально, найдены <span class="math inline">\(\bar x = 20{,}4\)</span> мм и <span class="math inline">\(s = 1{,}6\)</span> мм.</p>
+<p>а) Найти доверительный интервал для среднего <span class="math inline">\(\mu\)</span> с надёжностью <span class="math inline">\(\gamma = 0{,}95\)</span> <em>(1,5 балла)</em>.</p>
+<p>б) Найти доверительный интервал для <span class="math inline">\(\sigma\)</span> с надёжностью <span class="math inline">\(\gamma = 0{,}95\)</span> <em>(1,5 балла)</em>.</p>
+<p>в) Пусть <span class="math inline">\(\sigma = 1{,}6\)</span> мм известно. Сколько нужно измерений, чтобы с надёжностью <span class="math inline">\(0{,}95\)</span> оценить <span class="math inline">\(\mu\)</span> с точностью <span class="math inline">\(\delta = 0{,}5\)</span> мм? <em>(1 балл)</em></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>а) <span class="math inline">\(\sigma\)</span> неизвестно, поэтому интервал по Стьюденту с <span class="math inline">\(k = n - 1 = 15\)</span> степенями свободы. Уровень квантиля <span class="math inline">\(\frac{1 + \gamma}{2} = 0{,}975\)</span>, <span class="math inline">\(t_{0{,}975}(15) = 2{,}131\)</span>: <span class="math display">\[
+\delta = t\,\frac{s}{\sqrt n} = 2{,}131 \cdot \frac{1{,}6}{4} = 0{,}852,
+\qquad 19{,}548 &lt; \mu &lt; 21{,}252 .
+\]</span></p>
+<p>б) <span class="math inline">\(\frac{(n - 1)s^2}{\sigma^2} \sim \chi^2(15)\)</span>; нужны квантили уровней <span class="math inline">\(0{,}025\)</span> и <span class="math inline">\(0{,}975\)</span>: <span class="math inline">\(\chi^2_{0{,}025}(15) = 6{,}262\)</span>, <span class="math inline">\(\chi^2_{0{,}975}(15) = 27{,}488\)</span>. <span class="math inline">\((n - 1)s^2 = 15 \cdot 2{,}56 = 38{,}4\)</span>, и <span class="math display">\[
+\frac{38{,}4}{27{,}488} &lt; \sigma^2 &lt; \frac{38{,}4}{6{,}262}, \qquad
+1{,}397 &lt; \sigma^2 &lt; 6{,}132, \qquad 1{,}182 &lt; \sigma &lt; 2{,}476 .
+\]</span> Интервал несимметричен относительно <span class="math inline">\(s = 1{,}6\)</span>: вверх он длиннее.</p>
+<p>в) При известном <span class="math inline">\(\sigma\)</span> точность <span class="math inline">\(\delta = z\sigma/\sqrt n\)</span>, <span class="math inline">\(z = z_{0{,}975} = 1{,}96\)</span>. Нужно <span class="math display">\[
+n \geqslant \Big(\frac{z\sigma}{\delta}\Big)^2 = \Big(\frac{1{,}96 \cdot 1{,}6}{0{,}5}\Big)^2 = 6{,}272^2 = 39{,}3,
+\]</span> то есть <span class="math inline">\(n = 40\)</span> (округляем вверх).</p>
+<p><strong>Ответ:</strong> а) <span class="math inline">\(19{,}55 &lt; \mu &lt; 21{,}25\)</span>; б) <span class="math inline">\(1{,}18 &lt; \sigma &lt; 2{,}48\)</span>; в) <span class="math inline">\(n = 40\)</span>.</p>
+<p>Проверка: квантили и границы в <code>scipy</code>.</p>
+<div id="mock2-t3-check" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>n3, xbar3, s3 <span class="op">=</span> <span class="dv">16</span>, <span class="fl">20.4</span>, <span class="fl">1.6</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>t3 <span class="op">=</span> stats.t.ppf(<span class="fl">0.975</span>, n3 <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"а) t = </span><span class="sc">{</span>t3<span class="sc">:.3f}</span><span class="ss">: (</span><span class="sc">{</span>xbar3 <span class="op">-</span> t3 <span class="op">*</span> s3 <span class="op">/</span> sqrt(n3)<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>xbar3 <span class="op">+</span> t3 <span class="op">*</span> s3 <span class="op">/</span> sqrt(n3)<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>lo3, hi3 <span class="op">=</span> stats.chi2.ppf([<span class="fl">0.975</span>, <span class="fl">0.025</span>], n3 <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"б) sigma: (</span><span class="sc">{</span>sqrt((n3 <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> s3<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> lo3)<span class="sc">:.3f}</span><span class="ss">, </span><span class="sc">{</span>sqrt((n3 <span class="op">-</span> <span class="dv">1</span>) <span class="op">*</span> s3<span class="op">**</span><span class="dv">2</span> <span class="op">/</span> hi3)<span class="sc">:.3f}</span><span class="ss">)"</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"в) n &gt;= </span><span class="sc">{</span>(stats.norm.ppf(<span class="fl">0.975</span>) <span class="op">*</span> <span class="fl">1.6</span> <span class="op">/</span> <span class="fl">0.5</span>) <span class="op">**</span> <span class="dv">2</span><span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>а) t = 2.131: (19.547, 21.253)
+б) sigma: (1.182, 2.476)
+в) n &gt;= 39.34</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>В пункте а) взять <span class="math inline">\(z = 1{,}96\)</span> вместо <span class="math inline">\(t_{0{,}975}(15)\)</span>, хотя <span class="math inline">\(\sigma\)</span> неизвестно; в пункте б) поставить больший квантиль <span class="math inline">\(\chi^2\)</span> в нижнюю границу для <span class="math inline">\(\sigma\)</span>. Большему квантилю отвечает <strong>меньшая</strong> граница.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-mock2-t4" class="level3" data-number="14.3.4">
+<h3 data-number="14.3.4" class="anchored" data-anchor-id="sec-mock2-t4"><span class="header-section-number">14.3.4</span> Задача 4</h3>
+<p>Автомат фасует крупу в пакеты с номинальной массой 500 г. Масса пакета распределена нормально с <span class="math inline">\(\sigma = 10\)</span> г. Средняя масса 36 случайно отобранных пакетов оказалась <span class="math inline">\(\bar x = 497\)</span> г. Уровень значимости <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+<p>а) Проверить гипотезу <span class="math inline">\(H_0\colon \mu = 500\)</span> при <span class="math inline">\(H_1\colon \mu \neq 500\)</span> <em>(1,5 балла)</em>.</p>
+<p>б) Покупатель подозревает, что пакеты недовешивают. Проверить <span class="math inline">\(H_0\)</span> при подходящей односторонней <span class="math inline">\(H_1\)</span> <em>(1 балл)</em>.</p>
+<p>в) Найти <span class="math inline">\(p\)</span>-значения в пунктах а) и б) <em>(1 балл)</em>.</p>
+<p>г) Построить доверительный интервал для <span class="math inline">\(\mu\)</span> с надёжностью <span class="math inline">\(0{,}95\)</span> и объяснить, как он согласуется с выводом пункта а) <em>(0,5 балла)</em>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>а) <span class="math inline">\(\sigma\)</span> известно, критерий <span class="math display">\[
+Z = \frac{(\bar x - \mu_0)\sqrt n}{\sigma} = \frac{(497 - 500) \cdot 6}{10} = -1{,}8 .
+\]</span> При <span class="math inline">\(H_0\)</span> <span class="math inline">\(Z \sim N(0, 1)\)</span>. Двусторонняя критическая область <span class="math inline">\(|Z| &gt; z_{0{,}975} = 1{,}96\)</span>. <span class="math inline">\(|-1{,}8| &lt; 1{,}96\)</span>: <strong>нет оснований отвергнуть <span class="math inline">\(H_0\)</span></strong>.</p>
+<p>б) «Недовешивают» означает <span class="math inline">\(H_1\colon \mu &lt; 500\)</span>. Левосторонняя область <span class="math inline">\(Z &lt; -z_{0{,}95} = -1{,}645\)</span>. <span class="math inline">\(-1{,}8 &lt; -1{,}645\)</span>: <strong><span class="math inline">\(H_0\)</span> отвергаем</strong>, недовес значим.</p>
+<p>Выводы разные, и это не противоречие: односторонний критерий отдаёт всю <span class="math inline">\(\alpha\)</span> одному хвосту, поэтому его граница ближе к нулю.</p>
+<p>в) По таблице <span class="math inline">\(\Phi(1{,}8) = 0{,}9641\)</span>: <span class="math display">\[
+p_{\text{двуст}} = 2\big(1 - \Phi(1{,}8)\big) = 2 \cdot 0{,}0359 = 0{,}0718, \qquad
+p_{\text{лев}} = \Phi(-1{,}8) = 1 - \Phi(1{,}8) = 0{,}0359 .
+\]</span> <span class="math inline">\(0{,}0718 &gt; 0{,}05\)</span> и <span class="math inline">\(0{,}0359 &lt; 0{,}05\)</span>: те же выводы, что в а) и б).</p>
+<p>г) <span class="math inline">\(\bar x \pm z_{0{,}975}\sigma/\sqrt n = 497 \pm 1{,}96 \cdot 10/6 = 497 \pm 3{,}27\)</span>: <span class="math display">\[
+493{,}73 &lt; \mu &lt; 500{,}27 .
+\]</span> Значение <span class="math inline">\(\mu_0 = 500\)</span> лежит внутри интервала, поэтому двусторонний критерий с <span class="math inline">\(\alpha = 1 - 0{,}95\)</span> его не отвергает: это одно и то же утверждение.</p>
+<p><strong>Ответ:</strong> а) <span class="math inline">\(Z = -1{,}8\)</span>, <span class="math inline">\(H_0\)</span> не отвергаем; б) <span class="math inline">\(H_1\colon \mu &lt; 500\)</span>, <span class="math inline">\(H_0\)</span> отвергаем; в) <span class="math inline">\(0{,}072\)</span> и <span class="math inline">\(0{,}036\)</span>; г) <span class="math inline">\((493{,}73;\ 500{,}27)\)</span> содержит 500.</p>
+<p>Проверка: статистика, границы и <span class="math inline">\(p\)</span>-значения в <code>scipy</code>.</p>
+<div id="mock2-t4-check" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>z4 <span class="op">=</span> (<span class="dv">497</span> <span class="op">-</span> <span class="dv">500</span>) <span class="op">*</span> sqrt(<span class="dv">36</span>) <span class="op">/</span> <span class="dv">10</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Z = </span><span class="sc">{</span>z4<span class="sc">:.3f}</span><span class="ss">; границы: двусторонняя </span><span class="sc">{</span>stats<span class="sc">.</span>norm<span class="sc">.</span>ppf(<span class="fl">0.975</span>)<span class="sc">:.3f}</span><span class="ss">, левая </span><span class="sc">{</span><span class="op">-</span>stats<span class="sc">.</span>norm<span class="sc">.</span>ppf(<span class="fl">0.95</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"p: двустороннее </span><span class="sc">{</span><span class="dv">2</span> <span class="op">*</span> stats<span class="sc">.</span>norm<span class="sc">.</span>sf(<span class="bu">abs</span>(z4))<span class="sc">:.4f}</span><span class="ss">, левостороннее </span><span class="sc">{</span>stats<span class="sc">.</span>norm<span class="sc">.</span>cdf(z4)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"интервал: (</span><span class="sc">{</span><span class="dv">497</span> <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">/</span> <span class="dv">6</span><span class="sc">:.2f}</span><span class="ss">, </span><span class="sc">{</span><span class="dv">497</span> <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> <span class="dv">10</span> <span class="op">/</span> <span class="dv">6</span><span class="sc">:.2f}</span><span class="ss">)"</span>)</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Z = -1.800; границы: двусторонняя 1.960, левая -1.645
+p: двустороннее 0.0719, левостороннее 0.0359
+интервал: (493.73, 500.27)</code></pre>
+</div>
+</div>
+<div id="cell-fig-mock2-t4" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="dv">3</span>))</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">800</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>ax.plot(grid, stats.norm.pdf(grid), color<span class="op">=</span>PALETTE[<span class="dv">0</span>], lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>ax.fill_between(grid, stats.norm.pdf(grid), where<span class="op">=</span>grid <span class="op">&lt;=</span> z4, color<span class="op">=</span>PALETTE[<span class="dv">4</span>], alpha<span class="op">=</span><span class="fl">0.5</span>, label<span class="op">=</span><span class="st">"$p$-значение"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>ax.axvline(z4, color<span class="op">=</span><span class="st">"black"</span>, ls<span class="op">=</span><span class="st">"--"</span>, lw<span class="op">=</span><span class="fl">1.3</span>, label<span class="op">=</span><span class="st">"$Z_{</span><span class="ch">\\</span><span class="st">text{набл</span><span class="sc">}}</span><span class="st"> = -1{,}8$"</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="op">-</span><span class="fl">1.645</span>, color<span class="op">=</span>PALETTE[<span class="dv">1</span>], lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">"граница $-1{,}645$ ($H_1</span><span class="ch">\\</span><span class="st">colon </span><span class="ch">\\</span><span class="st">mu &lt; 500$)"</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>ax.axvline(<span class="op">-</span><span class="fl">1.96</span>, color<span class="op">=</span>PALETTE[<span class="dv">2</span>], lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">"граница $-1{,}96$ ($H_1</span><span class="ch">\\</span><span class="st">colon </span><span class="ch">\\</span><span class="st">mu </span><span class="ch">\\</span><span class="st">neq 500$)"</span>)</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"значение критерия"</span>)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"плотность"</span>)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>, loc<span class="op">=</span><span class="st">"upper right"</span>)</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div id="fig-mock2-t4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mock2-t4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mock-midterm-stats_files/figure-html/fig-mock2-t4-output-1.png" width="782" height="342" class="figure-img">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mock2-t4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Рисунок&nbsp;14.1: Задача 4. Плотность критерия <span class="math inline">\(Z\)</span> при верной <span class="math inline">\(H_0\)</span>. Наблюдённое <span class="math inline">\(Z = -1{,}8\)</span> (пунктир) левее левосторонней границы <span class="math inline">\(-1{,}645\)</span>, но правее двусторонней <span class="math inline">\(-1{,}96\)</span>. Закрашенная площадь левее <span class="math inline">\(-1{,}8\)</span> есть одностороннее <span class="math inline">\(p\)</span>-значение <span class="math inline">\(0{,}036\)</span>.
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Выбрать <span class="math inline">\(H_1\)</span>, посмотрев на данные, или считать двустороннее <span class="math inline">\(p\)</span>-значение без множителя 2. Вид <span class="math inline">\(H_1\)</span> задаёт вопрос задачи («недовешивают»), а не знак <span class="math inline">\(\bar x - \mu_0\)</span>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-mock2-t5" class="level3" data-number="14.3.5">
+<h3 data-number="14.3.5" class="anchored" data-anchor-id="sec-mock2-t5"><span class="header-section-number">14.3.5</span> Задача 5</h3>
+<p>Прочность бетонных образцов, изготовленных по новой (<span class="math inline">\(X\)</span>) и по старой (<span class="math inline">\(Y\)</span>) технологии, распределена нормально. По двум независимым выборкам получено (МПа):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: center;">объём</th>
+<th style="text-align: center;">среднее</th>
+<th style="text-align: center;">исправленная дисперсия</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">новая технология</td>
+<td style="text-align: center;"><span class="math inline">\(n = 10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\bar x = 24{,}6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s_X^2 = 2{,}25\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">старая технология</td>
+<td style="text-align: center;"><span class="math inline">\(m = 13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\bar y = 23{,}2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(s_Y^2 = 1{,}44\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>а) При уровне значимости <span class="math inline">\(0{,}05\)</span> проверить гипотезу о равенстве дисперсий <span class="math inline">\(H_0\colon \sigma_X^2 = \sigma_Y^2\)</span> при <span class="math inline">\(H_1\colon \sigma_X^2 \neq \sigma_Y^2\)</span> <em>(1,5 балла)</em>.</p>
+<p>б) Найти объединённую оценку дисперсии <span class="math inline">\(s_p^2\)</span> <em>(1 балл)</em>.</p>
+<p>в) При уровне значимости <span class="math inline">\(0{,}05\)</span> проверить гипотезу о равенстве средних <span class="math inline">\(H_0\colon \mu_X = \mu_Y\)</span> при <span class="math inline">\(H_1\colon \mu_X \neq \mu_Y\)</span> <em>(1,5 балла)</em>.</p>
+<p>г) Изменится ли вывод пункта в) при уровне значимости <span class="math inline">\(0{,}01\)</span>? <em>(1 балл)</em></p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Совет</span>Решение
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>а) Критерий Фишера, большая дисперсия в числителе: <span class="math display">\[
+F = \frac{s_X^2}{s_Y^2} = \frac{2{,}25}{1{,}44} = 1{,}5625, \qquad k_1 = n - 1 = 9,\ k_2 = m - 1 = 12 .
+\]</span> <span class="math inline">\(H_1\)</span> двусторонняя, поэтому граница уровня <span class="math inline">\(1 - \alpha/2 = 0{,}975\)</span>: <span class="math inline">\(f_{0{,}975}(9, 12) = 3{,}44\)</span>. <span class="math inline">\(1{,}56 &lt; 3{,}44\)</span>: <strong>равенство дисперсий не отвергается</strong>, и критерий Стьюдента с объединённой дисперсией применим.</p>
+<p>б) <span class="math display">\[
+s_p^2 = \frac{(n - 1)s_X^2 + (m - 1)s_Y^2}{n + m - 2}
+= \frac{9 \cdot 2{,}25 + 12 \cdot 1{,}44}{21} = \frac{20{,}25 + 17{,}28}{21} = \frac{37{,}53}{21} = 1{,}787 .
+\]</span></p>
+<p>в) <span class="math display">\[
+T = \frac{\bar x - \bar y}{\sqrt{s_p^2\,(1/n + 1/m)}}
+= \frac{1{,}4}{\sqrt{1{,}787 \cdot (0{,}1 + 0{,}0769)}} = \frac{1{,}4}{\sqrt{0{,}3162}} = \frac{1{,}4}{0{,}5623} = 2{,}49 .
+\]</span> При <span class="math inline">\(H_0\)</span> <span class="math inline">\(T \sim t(n + m - 2) = t(21)\)</span>, граница <span class="math inline">\(t_{0{,}975}(21) = 2{,}080\)</span>. <span class="math inline">\(2{,}49 &gt; 2{,}080\)</span>: <strong><span class="math inline">\(H_0\)</span> отвергаем</strong>, средняя прочность различается.</p>
+<p>г) При <span class="math inline">\(\alpha = 0{,}01\)</span> граница <span class="math inline">\(t_{0{,}995}(21) = 2{,}831\)</span>, и <span class="math inline">\(2{,}49 &lt; 2{,}831\)</span>: <span class="math inline">\(H_0\)</span> <strong>не отвергается</strong>. Вывод зависит от уровня значимости; <span class="math inline">\(p\)</span>-значение лежит между <span class="math inline">\(0{,}01\)</span> и <span class="math inline">\(0{,}05\)</span> (точно <span class="math inline">\(0{,}021\)</span>).</p>
+<p><strong>Ответ:</strong> а) <span class="math inline">\(F = 1{,}56 &lt; 3{,}44\)</span>, дисперсии можно считать равными; б) <span class="math inline">\(s_p^2 = 1{,}787\)</span>; в) <span class="math inline">\(T = 2{,}49 &gt; 2{,}080\)</span>, средние различаются; г) при <span class="math inline">\(\alpha = 0{,}01\)</span> различие незначимо.</p>
+<p>Проверка: расчёт по сводным данным в <code>scipy</code> (<code>ttest_ind_from_stats</code> принимает стандартные отклонения).</p>
+<div id="mock2-t5-check" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>f5 <span class="op">=</span> <span class="fl">2.25</span> <span class="op">/</span> <span class="fl">1.44</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"F = </span><span class="sc">{</span>f5<span class="sc">:.4f}</span><span class="ss">, f_0.975(9, 12) = </span><span class="sc">{</span>stats<span class="sc">.</span>f<span class="sc">.</span>ppf(<span class="fl">0.975</span>, <span class="dv">9</span>, <span class="dv">12</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>sp2 <span class="op">=</span> (<span class="dv">9</span> <span class="op">*</span> <span class="fl">2.25</span> <span class="op">+</span> <span class="dv">12</span> <span class="op">*</span> <span class="fl">1.44</span>) <span class="op">/</span> <span class="dv">21</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>t5 <span class="op">=</span> (<span class="fl">24.6</span> <span class="op">-</span> <span class="fl">23.2</span>) <span class="op">/</span> sqrt(sp2 <span class="op">*</span> (<span class="dv">1</span> <span class="op">/</span> <span class="dv">10</span> <span class="op">+</span> <span class="dv">1</span> <span class="op">/</span> <span class="dv">13</span>))</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"s_p^2 = </span><span class="sc">{</span>sp2<span class="sc">:.4f}</span><span class="ss">, T = </span><span class="sc">{</span>t5<span class="sc">:.4f}</span><span class="ss">; t_0.975(21) = </span><span class="sc">{</span>stats<span class="sc">.</span>t<span class="sc">.</span>ppf(<span class="fl">0.975</span>, <span class="dv">21</span>)<span class="sc">:.3f}</span><span class="ss">, "</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"t_0.995(21) = </span><span class="sc">{</span>stats<span class="sc">.</span>t<span class="sc">.</span>ppf(<span class="fl">0.995</span>, <span class="dv">21</span>)<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.ttest_ind_from_stats(<span class="fl">24.6</span>, sqrt(<span class="fl">2.25</span>), <span class="dv">10</span>, <span class="fl">23.2</span>, sqrt(<span class="fl">1.44</span>), <span class="dv">13</span>))</span></code></pre></div><button title="Скопировать текст" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>F = 1.5625, f_0.975(9, 12) = 3.436
+s_p^2 = 1.7871, T = 2.4898; t_0.975(21) = 2.080, t_0.995(21) = 2.831
+Ttest_indResult(statistic=np.float64(2.489752395994801), pvalue=np.float64(0.021243068609903815))</code></pre>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Предупреждение</span>Типичная ошибка
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>В пункте а) взять границу <span class="math inline">\(f_{0{,}95}(9, 12) = 2{,}80\)</span>, как для односторонней <span class="math inline">\(H_1\)</span>; или перепутать степени свободы: <span class="math inline">\(k_1\)</span> берут по выборке, дисперсия которой стоит в числителе.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="sec-mock2-tables" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-mock2-tables"><span class="header-section-number">14.4</span> Таблицы</h2>
+<p>Такие же таблицы выдаются на контрольной. Все они дают <strong>квантили</strong>: число, левее которого лежит вероятность <span class="math inline">\(p\)</span>.</p>
+<p><strong>Функция <span class="math inline">\(\Phi\)</span>.</strong> Значения <span class="math inline">\(\Phi(x) = \Prob(Z \leqslant x)\)</span>, <span class="math inline">\(Z \sim N(0, 1)\)</span>. Строка даёт целую часть и десятые доли <span class="math inline">\(x\)</span>, столбец даёт сотые: <span class="math inline">\(\Phi(1{,}96)\)</span> стоит на пересечении строки <span class="math inline">\(1{,}9\)</span> и столбца <span class="math inline">\(6\)</span> и равна <span class="math inline">\(0{,}9750\)</span>. Для отрицательных аргументов <span class="math inline">\(\Phi(-x) = 1 - \Phi(x)\)</span>; при <span class="math inline">\(x &gt; 3{,}09\)</span> можно считать <span class="math inline">\(\Phi(x) \approx 1\)</span>.</p>
+<div class="cell" data-execution_count="8">
+<div id="tbl-mock2-phi" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="8">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mock2-phi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;14.1: Функция распределения <span class="math inline">\(\Phi(x)\)</span> стандартного нормального закона
+</figcaption>
+<div aria-describedby="tbl-mock2-phi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="8">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;">0</th>
+<th style="text-align: left;">1</th>
+<th style="text-align: left;">2</th>
+<th style="text-align: left;">3</th>
+<th style="text-align: left;">4</th>
+<th style="text-align: left;">5</th>
+<th style="text-align: left;">6</th>
+<th style="text-align: left;">7</th>
+<th style="text-align: left;">8</th>
+<th style="text-align: left;">9</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0,0</td>
+<td style="text-align: left;">0,5000</td>
+<td style="text-align: left;">0,5040</td>
+<td style="text-align: left;">0,5080</td>
+<td style="text-align: left;">0,5120</td>
+<td style="text-align: left;">0,5160</td>
+<td style="text-align: left;">0,5199</td>
+<td style="text-align: left;">0,5239</td>
+<td style="text-align: left;">0,5279</td>
+<td style="text-align: left;">0,5319</td>
+<td style="text-align: left;">0,5359</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0,1</td>
+<td style="text-align: left;">0,5398</td>
+<td style="text-align: left;">0,5438</td>
+<td style="text-align: left;">0,5478</td>
+<td style="text-align: left;">0,5517</td>
+<td style="text-align: left;">0,5557</td>
+<td style="text-align: left;">0,5596</td>
+<td style="text-align: left;">0,5636</td>
+<td style="text-align: left;">0,5675</td>
+<td style="text-align: left;">0,5714</td>
+<td style="text-align: left;">0,5753</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0,2</td>
+<td style="text-align: left;">0,5793</td>
+<td style="text-align: left;">0,5832</td>
+<td style="text-align: left;">0,5871</td>
+<td style="text-align: left;">0,5910</td>
+<td style="text-align: left;">0,5948</td>
+<td style="text-align: left;">0,5987</td>
+<td style="text-align: left;">0,6026</td>
+<td style="text-align: left;">0,6064</td>
+<td style="text-align: left;">0,6103</td>
+<td style="text-align: left;">0,6141</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0,3</td>
+<td style="text-align: left;">0,6179</td>
+<td style="text-align: left;">0,6217</td>
+<td style="text-align: left;">0,6255</td>
+<td style="text-align: left;">0,6293</td>
+<td style="text-align: left;">0,6331</td>
+<td style="text-align: left;">0,6368</td>
+<td style="text-align: left;">0,6406</td>
+<td style="text-align: left;">0,6443</td>
+<td style="text-align: left;">0,6480</td>
+<td style="text-align: left;">0,6517</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0,4</td>
+<td style="text-align: left;">0,6554</td>
+<td style="text-align: left;">0,6591</td>
+<td style="text-align: left;">0,6628</td>
+<td style="text-align: left;">0,6664</td>
+<td style="text-align: left;">0,6700</td>
+<td style="text-align: left;">0,6736</td>
+<td style="text-align: left;">0,6772</td>
+<td style="text-align: left;">0,6808</td>
+<td style="text-align: left;">0,6844</td>
+<td style="text-align: left;">0,6879</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0,5</td>
+<td style="text-align: left;">0,6915</td>
+<td style="text-align: left;">0,6950</td>
+<td style="text-align: left;">0,6985</td>
+<td style="text-align: left;">0,7019</td>
+<td style="text-align: left;">0,7054</td>
+<td style="text-align: left;">0,7088</td>
+<td style="text-align: left;">0,7123</td>
+<td style="text-align: left;">0,7157</td>
+<td style="text-align: left;">0,7190</td>
+<td style="text-align: left;">0,7224</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0,6</td>
+<td style="text-align: left;">0,7257</td>
+<td style="text-align: left;">0,7291</td>
+<td style="text-align: left;">0,7324</td>
+<td style="text-align: left;">0,7357</td>
+<td style="text-align: left;">0,7389</td>
+<td style="text-align: left;">0,7422</td>
+<td style="text-align: left;">0,7454</td>
+<td style="text-align: left;">0,7486</td>
+<td style="text-align: left;">0,7517</td>
+<td style="text-align: left;">0,7549</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0,7</td>
+<td style="text-align: left;">0,7580</td>
+<td style="text-align: left;">0,7611</td>
+<td style="text-align: left;">0,7642</td>
+<td style="text-align: left;">0,7673</td>
+<td style="text-align: left;">0,7704</td>
+<td style="text-align: left;">0,7734</td>
+<td style="text-align: left;">0,7764</td>
+<td style="text-align: left;">0,7794</td>
+<td style="text-align: left;">0,7823</td>
+<td style="text-align: left;">0,7852</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">0,8</td>
+<td style="text-align: left;">0,7881</td>
+<td style="text-align: left;">0,7910</td>
+<td style="text-align: left;">0,7939</td>
+<td style="text-align: left;">0,7967</td>
+<td style="text-align: left;">0,7995</td>
+<td style="text-align: left;">0,8023</td>
+<td style="text-align: left;">0,8051</td>
+<td style="text-align: left;">0,8078</td>
+<td style="text-align: left;">0,8106</td>
+<td style="text-align: left;">0,8133</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">0,9</td>
+<td style="text-align: left;">0,8159</td>
+<td style="text-align: left;">0,8186</td>
+<td style="text-align: left;">0,8212</td>
+<td style="text-align: left;">0,8238</td>
+<td style="text-align: left;">0,8264</td>
+<td style="text-align: left;">0,8289</td>
+<td style="text-align: left;">0,8315</td>
+<td style="text-align: left;">0,8340</td>
+<td style="text-align: left;">0,8365</td>
+<td style="text-align: left;">0,8389</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1,0</td>
+<td style="text-align: left;">0,8413</td>
+<td style="text-align: left;">0,8438</td>
+<td style="text-align: left;">0,8461</td>
+<td style="text-align: left;">0,8485</td>
+<td style="text-align: left;">0,8508</td>
+<td style="text-align: left;">0,8531</td>
+<td style="text-align: left;">0,8554</td>
+<td style="text-align: left;">0,8577</td>
+<td style="text-align: left;">0,8599</td>
+<td style="text-align: left;">0,8621</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1,1</td>
+<td style="text-align: left;">0,8643</td>
+<td style="text-align: left;">0,8665</td>
+<td style="text-align: left;">0,8686</td>
+<td style="text-align: left;">0,8708</td>
+<td style="text-align: left;">0,8729</td>
+<td style="text-align: left;">0,8749</td>
+<td style="text-align: left;">0,8770</td>
+<td style="text-align: left;">0,8790</td>
+<td style="text-align: left;">0,8810</td>
+<td style="text-align: left;">0,8830</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1,2</td>
+<td style="text-align: left;">0,8849</td>
+<td style="text-align: left;">0,8869</td>
+<td style="text-align: left;">0,8888</td>
+<td style="text-align: left;">0,8907</td>
+<td style="text-align: left;">0,8925</td>
+<td style="text-align: left;">0,8944</td>
+<td style="text-align: left;">0,8962</td>
+<td style="text-align: left;">0,8980</td>
+<td style="text-align: left;">0,8997</td>
+<td style="text-align: left;">0,9015</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1,3</td>
+<td style="text-align: left;">0,9032</td>
+<td style="text-align: left;">0,9049</td>
+<td style="text-align: left;">0,9066</td>
+<td style="text-align: left;">0,9082</td>
+<td style="text-align: left;">0,9099</td>
+<td style="text-align: left;">0,9115</td>
+<td style="text-align: left;">0,9131</td>
+<td style="text-align: left;">0,9147</td>
+<td style="text-align: left;">0,9162</td>
+<td style="text-align: left;">0,9177</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1,4</td>
+<td style="text-align: left;">0,9192</td>
+<td style="text-align: left;">0,9207</td>
+<td style="text-align: left;">0,9222</td>
+<td style="text-align: left;">0,9236</td>
+<td style="text-align: left;">0,9251</td>
+<td style="text-align: left;">0,9265</td>
+<td style="text-align: left;">0,9279</td>
+<td style="text-align: left;">0,9292</td>
+<td style="text-align: left;">0,9306</td>
+<td style="text-align: left;">0,9319</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1,5</td>
+<td style="text-align: left;">0,9332</td>
+<td style="text-align: left;">0,9345</td>
+<td style="text-align: left;">0,9357</td>
+<td style="text-align: left;">0,9370</td>
+<td style="text-align: left;">0,9382</td>
+<td style="text-align: left;">0,9394</td>
+<td style="text-align: left;">0,9406</td>
+<td style="text-align: left;">0,9418</td>
+<td style="text-align: left;">0,9429</td>
+<td style="text-align: left;">0,9441</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1,6</td>
+<td style="text-align: left;">0,9452</td>
+<td style="text-align: left;">0,9463</td>
+<td style="text-align: left;">0,9474</td>
+<td style="text-align: left;">0,9484</td>
+<td style="text-align: left;">0,9495</td>
+<td style="text-align: left;">0,9505</td>
+<td style="text-align: left;">0,9515</td>
+<td style="text-align: left;">0,9525</td>
+<td style="text-align: left;">0,9535</td>
+<td style="text-align: left;">0,9545</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1,7</td>
+<td style="text-align: left;">0,9554</td>
+<td style="text-align: left;">0,9564</td>
+<td style="text-align: left;">0,9573</td>
+<td style="text-align: left;">0,9582</td>
+<td style="text-align: left;">0,9591</td>
+<td style="text-align: left;">0,9599</td>
+<td style="text-align: left;">0,9608</td>
+<td style="text-align: left;">0,9616</td>
+<td style="text-align: left;">0,9625</td>
+<td style="text-align: left;">0,9633</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1,8</td>
+<td style="text-align: left;">0,9641</td>
+<td style="text-align: left;">0,9649</td>
+<td style="text-align: left;">0,9656</td>
+<td style="text-align: left;">0,9664</td>
+<td style="text-align: left;">0,9671</td>
+<td style="text-align: left;">0,9678</td>
+<td style="text-align: left;">0,9686</td>
+<td style="text-align: left;">0,9693</td>
+<td style="text-align: left;">0,9699</td>
+<td style="text-align: left;">0,9706</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1,9</td>
+<td style="text-align: left;">0,9713</td>
+<td style="text-align: left;">0,9719</td>
+<td style="text-align: left;">0,9726</td>
+<td style="text-align: left;">0,9732</td>
+<td style="text-align: left;">0,9738</td>
+<td style="text-align: left;">0,9744</td>
+<td style="text-align: left;">0,9750</td>
+<td style="text-align: left;">0,9756</td>
+<td style="text-align: left;">0,9761</td>
+<td style="text-align: left;">0,9767</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2,0</td>
+<td style="text-align: left;">0,9772</td>
+<td style="text-align: left;">0,9778</td>
+<td style="text-align: left;">0,9783</td>
+<td style="text-align: left;">0,9788</td>
+<td style="text-align: left;">0,9793</td>
+<td style="text-align: left;">0,9798</td>
+<td style="text-align: left;">0,9803</td>
+<td style="text-align: left;">0,9808</td>
+<td style="text-align: left;">0,9812</td>
+<td style="text-align: left;">0,9817</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2,1</td>
+<td style="text-align: left;">0,9821</td>
+<td style="text-align: left;">0,9826</td>
+<td style="text-align: left;">0,9830</td>
+<td style="text-align: left;">0,9834</td>
+<td style="text-align: left;">0,9838</td>
+<td style="text-align: left;">0,9842</td>
+<td style="text-align: left;">0,9846</td>
+<td style="text-align: left;">0,9850</td>
+<td style="text-align: left;">0,9854</td>
+<td style="text-align: left;">0,9857</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2,2</td>
+<td style="text-align: left;">0,9861</td>
+<td style="text-align: left;">0,9864</td>
+<td style="text-align: left;">0,9868</td>
+<td style="text-align: left;">0,9871</td>
+<td style="text-align: left;">0,9875</td>
+<td style="text-align: left;">0,9878</td>
+<td style="text-align: left;">0,9881</td>
+<td style="text-align: left;">0,9884</td>
+<td style="text-align: left;">0,9887</td>
+<td style="text-align: left;">0,9890</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2,3</td>
+<td style="text-align: left;">0,9893</td>
+<td style="text-align: left;">0,9896</td>
+<td style="text-align: left;">0,9898</td>
+<td style="text-align: left;">0,9901</td>
+<td style="text-align: left;">0,9904</td>
+<td style="text-align: left;">0,9906</td>
+<td style="text-align: left;">0,9909</td>
+<td style="text-align: left;">0,9911</td>
+<td style="text-align: left;">0,9913</td>
+<td style="text-align: left;">0,9916</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2,4</td>
+<td style="text-align: left;">0,9918</td>
+<td style="text-align: left;">0,9920</td>
+<td style="text-align: left;">0,9922</td>
+<td style="text-align: left;">0,9925</td>
+<td style="text-align: left;">0,9927</td>
+<td style="text-align: left;">0,9929</td>
+<td style="text-align: left;">0,9931</td>
+<td style="text-align: left;">0,9932</td>
+<td style="text-align: left;">0,9934</td>
+<td style="text-align: left;">0,9936</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2,5</td>
+<td style="text-align: left;">0,9938</td>
+<td style="text-align: left;">0,9940</td>
+<td style="text-align: left;">0,9941</td>
+<td style="text-align: left;">0,9943</td>
+<td style="text-align: left;">0,9945</td>
+<td style="text-align: left;">0,9946</td>
+<td style="text-align: left;">0,9948</td>
+<td style="text-align: left;">0,9949</td>
+<td style="text-align: left;">0,9951</td>
+<td style="text-align: left;">0,9952</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2,6</td>
+<td style="text-align: left;">0,9953</td>
+<td style="text-align: left;">0,9955</td>
+<td style="text-align: left;">0,9956</td>
+<td style="text-align: left;">0,9957</td>
+<td style="text-align: left;">0,9959</td>
+<td style="text-align: left;">0,9960</td>
+<td style="text-align: left;">0,9961</td>
+<td style="text-align: left;">0,9962</td>
+<td style="text-align: left;">0,9963</td>
+<td style="text-align: left;">0,9964</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2,7</td>
+<td style="text-align: left;">0,9965</td>
+<td style="text-align: left;">0,9966</td>
+<td style="text-align: left;">0,9967</td>
+<td style="text-align: left;">0,9968</td>
+<td style="text-align: left;">0,9969</td>
+<td style="text-align: left;">0,9970</td>
+<td style="text-align: left;">0,9971</td>
+<td style="text-align: left;">0,9972</td>
+<td style="text-align: left;">0,9973</td>
+<td style="text-align: left;">0,9974</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2,8</td>
+<td style="text-align: left;">0,9974</td>
+<td style="text-align: left;">0,9975</td>
+<td style="text-align: left;">0,9976</td>
+<td style="text-align: left;">0,9977</td>
+<td style="text-align: left;">0,9977</td>
+<td style="text-align: left;">0,9978</td>
+<td style="text-align: left;">0,9979</td>
+<td style="text-align: left;">0,9979</td>
+<td style="text-align: left;">0,9980</td>
+<td style="text-align: left;">0,9981</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2,9</td>
+<td style="text-align: left;">0,9981</td>
+<td style="text-align: left;">0,9982</td>
+<td style="text-align: left;">0,9982</td>
+<td style="text-align: left;">0,9983</td>
+<td style="text-align: left;">0,9984</td>
+<td style="text-align: left;">0,9984</td>
+<td style="text-align: left;">0,9985</td>
+<td style="text-align: left;">0,9985</td>
+<td style="text-align: left;">0,9986</td>
+<td style="text-align: left;">0,9986</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3,0</td>
+<td style="text-align: left;">0,9987</td>
+<td style="text-align: left;">0,9987</td>
+<td style="text-align: left;">0,9987</td>
+<td style="text-align: left;">0,9988</td>
+<td style="text-align: left;">0,9988</td>
+<td style="text-align: left;">0,9989</td>
+<td style="text-align: left;">0,9989</td>
+<td style="text-align: left;">0,9989</td>
+<td style="text-align: left;">0,9990</td>
+<td style="text-align: left;">0,9990</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Квантили <span class="math inline">\(t_p(k)\)</span> закона Стьюдента</strong> с <span class="math inline">\(k\)</span> степенями свободы, по столбцам уровень <span class="math inline">\(p\)</span>. Последняя строка (<span class="math inline">\(k = \infty\)</span>) даёт квантили <span class="math inline">\(z_p\)</span> закона <span class="math inline">\(N(0, 1)\)</span>. Для уровней меньше <span class="math inline">\(0{,}5\)</span>: <span class="math inline">\(t_{1-p}(k) = -t_p(k)\)</span>.</p>
+<div class="cell" data-execution_count="9">
+<div id="tbl-mock2-t" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mock2-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;14.2: Квантили <span class="math inline">\(t_p(k)\)</span> закона Стьюдента
+</figcaption>
+<div aria-describedby="tbl-mock2-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="9">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: left;">0,9</th>
+<th style="text-align: left;">0,95</th>
+<th style="text-align: left;">0,975</th>
+<th style="text-align: left;">0,99</th>
+<th style="text-align: left;">0,995</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">3,078</td>
+<td style="text-align: left;">6,314</td>
+<td style="text-align: left;">12,706</td>
+<td style="text-align: left;">31,821</td>
+<td style="text-align: left;">63,657</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">1,886</td>
+<td style="text-align: left;">2,920</td>
+<td style="text-align: left;">4,303</td>
+<td style="text-align: left;">6,965</td>
+<td style="text-align: left;">9,925</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">1,638</td>
+<td style="text-align: left;">2,353</td>
+<td style="text-align: left;">3,182</td>
+<td style="text-align: left;">4,541</td>
+<td style="text-align: left;">5,841</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">1,533</td>
+<td style="text-align: left;">2,132</td>
+<td style="text-align: left;">2,776</td>
+<td style="text-align: left;">3,747</td>
+<td style="text-align: left;">4,604</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">1,476</td>
+<td style="text-align: left;">2,015</td>
+<td style="text-align: left;">2,571</td>
+<td style="text-align: left;">3,365</td>
+<td style="text-align: left;">4,032</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">1,440</td>
+<td style="text-align: left;">1,943</td>
+<td style="text-align: left;">2,447</td>
+<td style="text-align: left;">3,143</td>
+<td style="text-align: left;">3,707</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">1,415</td>
+<td style="text-align: left;">1,895</td>
+<td style="text-align: left;">2,365</td>
+<td style="text-align: left;">2,998</td>
+<td style="text-align: left;">3,499</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">1,397</td>
+<td style="text-align: left;">1,860</td>
+<td style="text-align: left;">2,306</td>
+<td style="text-align: left;">2,896</td>
+<td style="text-align: left;">3,355</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">1,383</td>
+<td style="text-align: left;">1,833</td>
+<td style="text-align: left;">2,262</td>
+<td style="text-align: left;">2,821</td>
+<td style="text-align: left;">3,250</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">1,372</td>
+<td style="text-align: left;">1,812</td>
+<td style="text-align: left;">2,228</td>
+<td style="text-align: left;">2,764</td>
+<td style="text-align: left;">3,169</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">1,363</td>
+<td style="text-align: left;">1,796</td>
+<td style="text-align: left;">2,201</td>
+<td style="text-align: left;">2,718</td>
+<td style="text-align: left;">3,106</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">1,356</td>
+<td style="text-align: left;">1,782</td>
+<td style="text-align: left;">2,179</td>
+<td style="text-align: left;">2,681</td>
+<td style="text-align: left;">3,055</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">1,350</td>
+<td style="text-align: left;">1,771</td>
+<td style="text-align: left;">2,160</td>
+<td style="text-align: left;">2,650</td>
+<td style="text-align: left;">3,012</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">1,345</td>
+<td style="text-align: left;">1,761</td>
+<td style="text-align: left;">2,145</td>
+<td style="text-align: left;">2,624</td>
+<td style="text-align: left;">2,977</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">1,341</td>
+<td style="text-align: left;">1,753</td>
+<td style="text-align: left;">2,131</td>
+<td style="text-align: left;">2,602</td>
+<td style="text-align: left;">2,947</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">1,337</td>
+<td style="text-align: left;">1,746</td>
+<td style="text-align: left;">2,120</td>
+<td style="text-align: left;">2,583</td>
+<td style="text-align: left;">2,921</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">1,333</td>
+<td style="text-align: left;">1,740</td>
+<td style="text-align: left;">2,110</td>
+<td style="text-align: left;">2,567</td>
+<td style="text-align: left;">2,898</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">1,330</td>
+<td style="text-align: left;">1,734</td>
+<td style="text-align: left;">2,101</td>
+<td style="text-align: left;">2,552</td>
+<td style="text-align: left;">2,878</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">1,328</td>
+<td style="text-align: left;">1,729</td>
+<td style="text-align: left;">2,093</td>
+<td style="text-align: left;">2,539</td>
+<td style="text-align: left;">2,861</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">1,325</td>
+<td style="text-align: left;">1,725</td>
+<td style="text-align: left;">2,086</td>
+<td style="text-align: left;">2,528</td>
+<td style="text-align: left;">2,845</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">21</td>
+<td style="text-align: left;">1,323</td>
+<td style="text-align: left;">1,721</td>
+<td style="text-align: left;">2,080</td>
+<td style="text-align: left;">2,518</td>
+<td style="text-align: left;">2,831</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">1,321</td>
+<td style="text-align: left;">1,717</td>
+<td style="text-align: left;">2,074</td>
+<td style="text-align: left;">2,508</td>
+<td style="text-align: left;">2,819</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">23</td>
+<td style="text-align: left;">1,319</td>
+<td style="text-align: left;">1,714</td>
+<td style="text-align: left;">2,069</td>
+<td style="text-align: left;">2,500</td>
+<td style="text-align: left;">2,807</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">1,318</td>
+<td style="text-align: left;">1,711</td>
+<td style="text-align: left;">2,064</td>
+<td style="text-align: left;">2,492</td>
+<td style="text-align: left;">2,797</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">1,316</td>
+<td style="text-align: left;">1,708</td>
+<td style="text-align: left;">2,060</td>
+<td style="text-align: left;">2,485</td>
+<td style="text-align: left;">2,787</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">1,315</td>
+<td style="text-align: left;">1,706</td>
+<td style="text-align: left;">2,056</td>
+<td style="text-align: left;">2,479</td>
+<td style="text-align: left;">2,779</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">27</td>
+<td style="text-align: left;">1,314</td>
+<td style="text-align: left;">1,703</td>
+<td style="text-align: left;">2,052</td>
+<td style="text-align: left;">2,473</td>
+<td style="text-align: left;">2,771</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">1,313</td>
+<td style="text-align: left;">1,701</td>
+<td style="text-align: left;">2,048</td>
+<td style="text-align: left;">2,467</td>
+<td style="text-align: left;">2,763</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">29</td>
+<td style="text-align: left;">1,311</td>
+<td style="text-align: left;">1,699</td>
+<td style="text-align: left;">2,045</td>
+<td style="text-align: left;">2,462</td>
+<td style="text-align: left;">2,756</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">1,310</td>
+<td style="text-align: left;">1,697</td>
+<td style="text-align: left;">2,042</td>
+<td style="text-align: left;">2,457</td>
+<td style="text-align: left;">2,750</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">1,303</td>
+<td style="text-align: left;">1,684</td>
+<td style="text-align: left;">2,021</td>
+<td style="text-align: left;">2,423</td>
+<td style="text-align: left;">2,704</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">60</td>
+<td style="text-align: left;">1,296</td>
+<td style="text-align: left;">1,671</td>
+<td style="text-align: left;">2,000</td>
+<td style="text-align: left;">2,390</td>
+<td style="text-align: left;">2,660</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">120</td>
+<td style="text-align: left;">1,289</td>
+<td style="text-align: left;">1,658</td>
+<td style="text-align: left;">1,980</td>
+<td style="text-align: left;">2,358</td>
+<td style="text-align: left;">2,617</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\infty\)</span> (<span class="math inline">\(z_p\)</span>)</td>
+<td style="text-align: left;">1,282</td>
+<td style="text-align: left;">1,645</td>
+<td style="text-align: left;">1,960</td>
+<td style="text-align: left;">2,326</td>
+<td style="text-align: left;">2,576</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Квантили <span class="math inline">\(\chi^2_p(k)\)</span> закона <span class="math inline">\(\chi^2\)</span></strong> с <span class="math inline">\(k\)</span> степенями свободы, по столбцам уровень <span class="math inline">\(p\)</span>.</p>
+<div class="cell" data-execution_count="10">
+<div id="tbl-mock2-chi2" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="10">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mock2-chi2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;14.3: Квантили <span class="math inline">\(\chi^2_p(k)\)</span> закона хи-квадрат
+</figcaption>
+<div aria-describedby="tbl-mock2-chi2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="10">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 9%">
+<col style="width: 8%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(k\)</span></th>
+<th style="text-align: left;">0,005</th>
+<th style="text-align: left;">0,01</th>
+<th style="text-align: left;">0,025</th>
+<th style="text-align: left;">0,05</th>
+<th style="text-align: left;">0,1</th>
+<th style="text-align: left;">0,9</th>
+<th style="text-align: left;">0,95</th>
+<th style="text-align: left;">0,975</th>
+<th style="text-align: left;">0,99</th>
+<th style="text-align: left;">0,995</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">0,000</td>
+<td style="text-align: left;">0,000</td>
+<td style="text-align: left;">0,001</td>
+<td style="text-align: left;">0,004</td>
+<td style="text-align: left;">0,016</td>
+<td style="text-align: left;">2,706</td>
+<td style="text-align: left;">3,841</td>
+<td style="text-align: left;">5,024</td>
+<td style="text-align: left;">6,635</td>
+<td style="text-align: left;">7,879</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">0,010</td>
+<td style="text-align: left;">0,020</td>
+<td style="text-align: left;">0,051</td>
+<td style="text-align: left;">0,103</td>
+<td style="text-align: left;">0,211</td>
+<td style="text-align: left;">4,605</td>
+<td style="text-align: left;">5,991</td>
+<td style="text-align: left;">7,378</td>
+<td style="text-align: left;">9,210</td>
+<td style="text-align: left;">10,597</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">0,072</td>
+<td style="text-align: left;">0,115</td>
+<td style="text-align: left;">0,216</td>
+<td style="text-align: left;">0,352</td>
+<td style="text-align: left;">0,584</td>
+<td style="text-align: left;">6,251</td>
+<td style="text-align: left;">7,815</td>
+<td style="text-align: left;">9,348</td>
+<td style="text-align: left;">11,345</td>
+<td style="text-align: left;">12,838</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">0,207</td>
+<td style="text-align: left;">0,297</td>
+<td style="text-align: left;">0,484</td>
+<td style="text-align: left;">0,711</td>
+<td style="text-align: left;">1,064</td>
+<td style="text-align: left;">7,779</td>
+<td style="text-align: left;">9,488</td>
+<td style="text-align: left;">11,143</td>
+<td style="text-align: left;">13,277</td>
+<td style="text-align: left;">14,860</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">0,412</td>
+<td style="text-align: left;">0,554</td>
+<td style="text-align: left;">0,831</td>
+<td style="text-align: left;">1,145</td>
+<td style="text-align: left;">1,610</td>
+<td style="text-align: left;">9,236</td>
+<td style="text-align: left;">11,070</td>
+<td style="text-align: left;">12,833</td>
+<td style="text-align: left;">15,086</td>
+<td style="text-align: left;">16,750</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">0,676</td>
+<td style="text-align: left;">0,872</td>
+<td style="text-align: left;">1,237</td>
+<td style="text-align: left;">1,635</td>
+<td style="text-align: left;">2,204</td>
+<td style="text-align: left;">10,645</td>
+<td style="text-align: left;">12,592</td>
+<td style="text-align: left;">14,449</td>
+<td style="text-align: left;">16,812</td>
+<td style="text-align: left;">18,548</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">0,989</td>
+<td style="text-align: left;">1,239</td>
+<td style="text-align: left;">1,690</td>
+<td style="text-align: left;">2,167</td>
+<td style="text-align: left;">2,833</td>
+<td style="text-align: left;">12,017</td>
+<td style="text-align: left;">14,067</td>
+<td style="text-align: left;">16,013</td>
+<td style="text-align: left;">18,475</td>
+<td style="text-align: left;">20,278</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">1,344</td>
+<td style="text-align: left;">1,646</td>
+<td style="text-align: left;">2,180</td>
+<td style="text-align: left;">2,733</td>
+<td style="text-align: left;">3,490</td>
+<td style="text-align: left;">13,362</td>
+<td style="text-align: left;">15,507</td>
+<td style="text-align: left;">17,535</td>
+<td style="text-align: left;">20,090</td>
+<td style="text-align: left;">21,955</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">1,735</td>
+<td style="text-align: left;">2,088</td>
+<td style="text-align: left;">2,700</td>
+<td style="text-align: left;">3,325</td>
+<td style="text-align: left;">4,168</td>
+<td style="text-align: left;">14,684</td>
+<td style="text-align: left;">16,919</td>
+<td style="text-align: left;">19,023</td>
+<td style="text-align: left;">21,666</td>
+<td style="text-align: left;">23,589</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">2,156</td>
+<td style="text-align: left;">2,558</td>
+<td style="text-align: left;">3,247</td>
+<td style="text-align: left;">3,940</td>
+<td style="text-align: left;">4,865</td>
+<td style="text-align: left;">15,987</td>
+<td style="text-align: left;">18,307</td>
+<td style="text-align: left;">20,483</td>
+<td style="text-align: left;">23,209</td>
+<td style="text-align: left;">25,188</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">2,603</td>
+<td style="text-align: left;">3,053</td>
+<td style="text-align: left;">3,816</td>
+<td style="text-align: left;">4,575</td>
+<td style="text-align: left;">5,578</td>
+<td style="text-align: left;">17,275</td>
+<td style="text-align: left;">19,675</td>
+<td style="text-align: left;">21,920</td>
+<td style="text-align: left;">24,725</td>
+<td style="text-align: left;">26,757</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">3,074</td>
+<td style="text-align: left;">3,571</td>
+<td style="text-align: left;">4,404</td>
+<td style="text-align: left;">5,226</td>
+<td style="text-align: left;">6,304</td>
+<td style="text-align: left;">18,549</td>
+<td style="text-align: left;">21,026</td>
+<td style="text-align: left;">23,337</td>
+<td style="text-align: left;">26,217</td>
+<td style="text-align: left;">28,300</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">3,565</td>
+<td style="text-align: left;">4,107</td>
+<td style="text-align: left;">5,009</td>
+<td style="text-align: left;">5,892</td>
+<td style="text-align: left;">7,042</td>
+<td style="text-align: left;">19,812</td>
+<td style="text-align: left;">22,362</td>
+<td style="text-align: left;">24,736</td>
+<td style="text-align: left;">27,688</td>
+<td style="text-align: left;">29,819</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">4,075</td>
+<td style="text-align: left;">4,660</td>
+<td style="text-align: left;">5,629</td>
+<td style="text-align: left;">6,571</td>
+<td style="text-align: left;">7,790</td>
+<td style="text-align: left;">21,064</td>
+<td style="text-align: left;">23,685</td>
+<td style="text-align: left;">26,119</td>
+<td style="text-align: left;">29,141</td>
+<td style="text-align: left;">31,319</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">4,601</td>
+<td style="text-align: left;">5,229</td>
+<td style="text-align: left;">6,262</td>
+<td style="text-align: left;">7,261</td>
+<td style="text-align: left;">8,547</td>
+<td style="text-align: left;">22,307</td>
+<td style="text-align: left;">24,996</td>
+<td style="text-align: left;">27,488</td>
+<td style="text-align: left;">30,578</td>
+<td style="text-align: left;">32,801</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">5,142</td>
+<td style="text-align: left;">5,812</td>
+<td style="text-align: left;">6,908</td>
+<td style="text-align: left;">7,962</td>
+<td style="text-align: left;">9,312</td>
+<td style="text-align: left;">23,542</td>
+<td style="text-align: left;">26,296</td>
+<td style="text-align: left;">28,845</td>
+<td style="text-align: left;">32,000</td>
+<td style="text-align: left;">34,267</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">5,697</td>
+<td style="text-align: left;">6,408</td>
+<td style="text-align: left;">7,564</td>
+<td style="text-align: left;">8,672</td>
+<td style="text-align: left;">10,085</td>
+<td style="text-align: left;">24,769</td>
+<td style="text-align: left;">27,587</td>
+<td style="text-align: left;">30,191</td>
+<td style="text-align: left;">33,409</td>
+<td style="text-align: left;">35,718</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">6,265</td>
+<td style="text-align: left;">7,015</td>
+<td style="text-align: left;">8,231</td>
+<td style="text-align: left;">9,390</td>
+<td style="text-align: left;">10,865</td>
+<td style="text-align: left;">25,989</td>
+<td style="text-align: left;">28,869</td>
+<td style="text-align: left;">31,526</td>
+<td style="text-align: left;">34,805</td>
+<td style="text-align: left;">37,156</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">6,844</td>
+<td style="text-align: left;">7,633</td>
+<td style="text-align: left;">8,907</td>
+<td style="text-align: left;">10,117</td>
+<td style="text-align: left;">11,651</td>
+<td style="text-align: left;">27,204</td>
+<td style="text-align: left;">30,144</td>
+<td style="text-align: left;">32,852</td>
+<td style="text-align: left;">36,191</td>
+<td style="text-align: left;">38,582</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">7,434</td>
+<td style="text-align: left;">8,260</td>
+<td style="text-align: left;">9,591</td>
+<td style="text-align: left;">10,851</td>
+<td style="text-align: left;">12,443</td>
+<td style="text-align: left;">28,412</td>
+<td style="text-align: left;">31,410</td>
+<td style="text-align: left;">34,170</td>
+<td style="text-align: left;">37,566</td>
+<td style="text-align: left;">39,997</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">21</td>
+<td style="text-align: left;">8,034</td>
+<td style="text-align: left;">8,897</td>
+<td style="text-align: left;">10,283</td>
+<td style="text-align: left;">11,591</td>
+<td style="text-align: left;">13,240</td>
+<td style="text-align: left;">29,615</td>
+<td style="text-align: left;">32,671</td>
+<td style="text-align: left;">35,479</td>
+<td style="text-align: left;">38,932</td>
+<td style="text-align: left;">41,401</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">8,643</td>
+<td style="text-align: left;">9,542</td>
+<td style="text-align: left;">10,982</td>
+<td style="text-align: left;">12,338</td>
+<td style="text-align: left;">14,041</td>
+<td style="text-align: left;">30,813</td>
+<td style="text-align: left;">33,924</td>
+<td style="text-align: left;">36,781</td>
+<td style="text-align: left;">40,289</td>
+<td style="text-align: left;">42,796</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">23</td>
+<td style="text-align: left;">9,260</td>
+<td style="text-align: left;">10,196</td>
+<td style="text-align: left;">11,689</td>
+<td style="text-align: left;">13,091</td>
+<td style="text-align: left;">14,848</td>
+<td style="text-align: left;">32,007</td>
+<td style="text-align: left;">35,172</td>
+<td style="text-align: left;">38,076</td>
+<td style="text-align: left;">41,638</td>
+<td style="text-align: left;">44,181</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">9,886</td>
+<td style="text-align: left;">10,856</td>
+<td style="text-align: left;">12,401</td>
+<td style="text-align: left;">13,848</td>
+<td style="text-align: left;">15,659</td>
+<td style="text-align: left;">33,196</td>
+<td style="text-align: left;">36,415</td>
+<td style="text-align: left;">39,364</td>
+<td style="text-align: left;">42,980</td>
+<td style="text-align: left;">45,559</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">25</td>
+<td style="text-align: left;">10,520</td>
+<td style="text-align: left;">11,524</td>
+<td style="text-align: left;">13,120</td>
+<td style="text-align: left;">14,611</td>
+<td style="text-align: left;">16,473</td>
+<td style="text-align: left;">34,382</td>
+<td style="text-align: left;">37,652</td>
+<td style="text-align: left;">40,646</td>
+<td style="text-align: left;">44,314</td>
+<td style="text-align: left;">46,928</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">11,160</td>
+<td style="text-align: left;">12,198</td>
+<td style="text-align: left;">13,844</td>
+<td style="text-align: left;">15,379</td>
+<td style="text-align: left;">17,292</td>
+<td style="text-align: left;">35,563</td>
+<td style="text-align: left;">38,885</td>
+<td style="text-align: left;">41,923</td>
+<td style="text-align: left;">45,642</td>
+<td style="text-align: left;">48,290</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">27</td>
+<td style="text-align: left;">11,808</td>
+<td style="text-align: left;">12,879</td>
+<td style="text-align: left;">14,573</td>
+<td style="text-align: left;">16,151</td>
+<td style="text-align: left;">18,114</td>
+<td style="text-align: left;">36,741</td>
+<td style="text-align: left;">40,113</td>
+<td style="text-align: left;">43,195</td>
+<td style="text-align: left;">46,963</td>
+<td style="text-align: left;">49,645</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">12,461</td>
+<td style="text-align: left;">13,565</td>
+<td style="text-align: left;">15,308</td>
+<td style="text-align: left;">16,928</td>
+<td style="text-align: left;">18,939</td>
+<td style="text-align: left;">37,916</td>
+<td style="text-align: left;">41,337</td>
+<td style="text-align: left;">44,461</td>
+<td style="text-align: left;">48,278</td>
+<td style="text-align: left;">50,993</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">29</td>
+<td style="text-align: left;">13,121</td>
+<td style="text-align: left;">14,256</td>
+<td style="text-align: left;">16,047</td>
+<td style="text-align: left;">17,708</td>
+<td style="text-align: left;">19,768</td>
+<td style="text-align: left;">39,087</td>
+<td style="text-align: left;">42,557</td>
+<td style="text-align: left;">45,722</td>
+<td style="text-align: left;">49,588</td>
+<td style="text-align: left;">52,336</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">13,787</td>
+<td style="text-align: left;">14,953</td>
+<td style="text-align: left;">16,791</td>
+<td style="text-align: left;">18,493</td>
+<td style="text-align: left;">20,599</td>
+<td style="text-align: left;">40,256</td>
+<td style="text-align: left;">43,773</td>
+<td style="text-align: left;">46,979</td>
+<td style="text-align: left;">50,892</td>
+<td style="text-align: left;">53,672</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p><strong>Квантили <span class="math inline">\(f_p(k_1, k_2)\)</span> закона Фишера:</strong> <span class="math inline">\(k_1\)</span> (столбец) есть число степеней свободы числителя, <span class="math inline">\(k_2\)</span> (строка) знаменателя. Порядок важен: <span class="math inline">\(f_p(k_1, k_2) = 1/f_{1-p}(k_2, k_1)\)</span>.</p>
+<div class="cell" data-execution_count="11">
+<div id="tbl-mock2-f95" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="11">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mock2-f95-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;14.4: Квантили <span class="math inline">\(f_{0{,}95}(k_1, k_2)\)</span> закона Фишера
+</figcaption>
+<div aria-describedby="tbl-mock2-f95-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="11">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(k_2 \backslash k_1\)</span></th>
+<th style="text-align: left;">1</th>
+<th style="text-align: left;">2</th>
+<th style="text-align: left;">3</th>
+<th style="text-align: left;">4</th>
+<th style="text-align: left;">5</th>
+<th style="text-align: left;">6</th>
+<th style="text-align: left;">7</th>
+<th style="text-align: left;">8</th>
+<th style="text-align: left;">9</th>
+<th style="text-align: left;">10</th>
+<th style="text-align: left;">12</th>
+<th style="text-align: left;">15</th>
+<th style="text-align: left;">20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">18,51</td>
+<td style="text-align: left;">19,00</td>
+<td style="text-align: left;">19,16</td>
+<td style="text-align: left;">19,25</td>
+<td style="text-align: left;">19,30</td>
+<td style="text-align: left;">19,33</td>
+<td style="text-align: left;">19,35</td>
+<td style="text-align: left;">19,37</td>
+<td style="text-align: left;">19,38</td>
+<td style="text-align: left;">19,40</td>
+<td style="text-align: left;">19,41</td>
+<td style="text-align: left;">19,43</td>
+<td style="text-align: left;">19,45</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">10,13</td>
+<td style="text-align: left;">9,55</td>
+<td style="text-align: left;">9,28</td>
+<td style="text-align: left;">9,12</td>
+<td style="text-align: left;">9,01</td>
+<td style="text-align: left;">8,94</td>
+<td style="text-align: left;">8,89</td>
+<td style="text-align: left;">8,85</td>
+<td style="text-align: left;">8,81</td>
+<td style="text-align: left;">8,79</td>
+<td style="text-align: left;">8,74</td>
+<td style="text-align: left;">8,70</td>
+<td style="text-align: left;">8,66</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">7,71</td>
+<td style="text-align: left;">6,94</td>
+<td style="text-align: left;">6,59</td>
+<td style="text-align: left;">6,39</td>
+<td style="text-align: left;">6,26</td>
+<td style="text-align: left;">6,16</td>
+<td style="text-align: left;">6,09</td>
+<td style="text-align: left;">6,04</td>
+<td style="text-align: left;">6,00</td>
+<td style="text-align: left;">5,96</td>
+<td style="text-align: left;">5,91</td>
+<td style="text-align: left;">5,86</td>
+<td style="text-align: left;">5,80</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">6,61</td>
+<td style="text-align: left;">5,79</td>
+<td style="text-align: left;">5,41</td>
+<td style="text-align: left;">5,19</td>
+<td style="text-align: left;">5,05</td>
+<td style="text-align: left;">4,95</td>
+<td style="text-align: left;">4,88</td>
+<td style="text-align: left;">4,82</td>
+<td style="text-align: left;">4,77</td>
+<td style="text-align: left;">4,74</td>
+<td style="text-align: left;">4,68</td>
+<td style="text-align: left;">4,62</td>
+<td style="text-align: left;">4,56</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">5,99</td>
+<td style="text-align: left;">5,14</td>
+<td style="text-align: left;">4,76</td>
+<td style="text-align: left;">4,53</td>
+<td style="text-align: left;">4,39</td>
+<td style="text-align: left;">4,28</td>
+<td style="text-align: left;">4,21</td>
+<td style="text-align: left;">4,15</td>
+<td style="text-align: left;">4,10</td>
+<td style="text-align: left;">4,06</td>
+<td style="text-align: left;">4,00</td>
+<td style="text-align: left;">3,94</td>
+<td style="text-align: left;">3,87</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">5,59</td>
+<td style="text-align: left;">4,74</td>
+<td style="text-align: left;">4,35</td>
+<td style="text-align: left;">4,12</td>
+<td style="text-align: left;">3,97</td>
+<td style="text-align: left;">3,87</td>
+<td style="text-align: left;">3,79</td>
+<td style="text-align: left;">3,73</td>
+<td style="text-align: left;">3,68</td>
+<td style="text-align: left;">3,64</td>
+<td style="text-align: left;">3,57</td>
+<td style="text-align: left;">3,51</td>
+<td style="text-align: left;">3,44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">5,32</td>
+<td style="text-align: left;">4,46</td>
+<td style="text-align: left;">4,07</td>
+<td style="text-align: left;">3,84</td>
+<td style="text-align: left;">3,69</td>
+<td style="text-align: left;">3,58</td>
+<td style="text-align: left;">3,50</td>
+<td style="text-align: left;">3,44</td>
+<td style="text-align: left;">3,39</td>
+<td style="text-align: left;">3,35</td>
+<td style="text-align: left;">3,28</td>
+<td style="text-align: left;">3,22</td>
+<td style="text-align: left;">3,15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">5,12</td>
+<td style="text-align: left;">4,26</td>
+<td style="text-align: left;">3,86</td>
+<td style="text-align: left;">3,63</td>
+<td style="text-align: left;">3,48</td>
+<td style="text-align: left;">3,37</td>
+<td style="text-align: left;">3,29</td>
+<td style="text-align: left;">3,23</td>
+<td style="text-align: left;">3,18</td>
+<td style="text-align: left;">3,14</td>
+<td style="text-align: left;">3,07</td>
+<td style="text-align: left;">3,01</td>
+<td style="text-align: left;">2,94</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">4,96</td>
+<td style="text-align: left;">4,10</td>
+<td style="text-align: left;">3,71</td>
+<td style="text-align: left;">3,48</td>
+<td style="text-align: left;">3,33</td>
+<td style="text-align: left;">3,22</td>
+<td style="text-align: left;">3,14</td>
+<td style="text-align: left;">3,07</td>
+<td style="text-align: left;">3,02</td>
+<td style="text-align: left;">2,98</td>
+<td style="text-align: left;">2,91</td>
+<td style="text-align: left;">2,85</td>
+<td style="text-align: left;">2,77</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">4,84</td>
+<td style="text-align: left;">3,98</td>
+<td style="text-align: left;">3,59</td>
+<td style="text-align: left;">3,36</td>
+<td style="text-align: left;">3,20</td>
+<td style="text-align: left;">3,09</td>
+<td style="text-align: left;">3,01</td>
+<td style="text-align: left;">2,95</td>
+<td style="text-align: left;">2,90</td>
+<td style="text-align: left;">2,85</td>
+<td style="text-align: left;">2,79</td>
+<td style="text-align: left;">2,72</td>
+<td style="text-align: left;">2,65</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">4,75</td>
+<td style="text-align: left;">3,89</td>
+<td style="text-align: left;">3,49</td>
+<td style="text-align: left;">3,26</td>
+<td style="text-align: left;">3,11</td>
+<td style="text-align: left;">3,00</td>
+<td style="text-align: left;">2,91</td>
+<td style="text-align: left;">2,85</td>
+<td style="text-align: left;">2,80</td>
+<td style="text-align: left;">2,75</td>
+<td style="text-align: left;">2,69</td>
+<td style="text-align: left;">2,62</td>
+<td style="text-align: left;">2,54</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">4,67</td>
+<td style="text-align: left;">3,81</td>
+<td style="text-align: left;">3,41</td>
+<td style="text-align: left;">3,18</td>
+<td style="text-align: left;">3,03</td>
+<td style="text-align: left;">2,92</td>
+<td style="text-align: left;">2,83</td>
+<td style="text-align: left;">2,77</td>
+<td style="text-align: left;">2,71</td>
+<td style="text-align: left;">2,67</td>
+<td style="text-align: left;">2,60</td>
+<td style="text-align: left;">2,53</td>
+<td style="text-align: left;">2,46</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">4,60</td>
+<td style="text-align: left;">3,74</td>
+<td style="text-align: left;">3,34</td>
+<td style="text-align: left;">3,11</td>
+<td style="text-align: left;">2,96</td>
+<td style="text-align: left;">2,85</td>
+<td style="text-align: left;">2,76</td>
+<td style="text-align: left;">2,70</td>
+<td style="text-align: left;">2,65</td>
+<td style="text-align: left;">2,60</td>
+<td style="text-align: left;">2,53</td>
+<td style="text-align: left;">2,46</td>
+<td style="text-align: left;">2,39</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">4,54</td>
+<td style="text-align: left;">3,68</td>
+<td style="text-align: left;">3,29</td>
+<td style="text-align: left;">3,06</td>
+<td style="text-align: left;">2,90</td>
+<td style="text-align: left;">2,79</td>
+<td style="text-align: left;">2,71</td>
+<td style="text-align: left;">2,64</td>
+<td style="text-align: left;">2,59</td>
+<td style="text-align: left;">2,54</td>
+<td style="text-align: left;">2,48</td>
+<td style="text-align: left;">2,40</td>
+<td style="text-align: left;">2,33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">4,49</td>
+<td style="text-align: left;">3,63</td>
+<td style="text-align: left;">3,24</td>
+<td style="text-align: left;">3,01</td>
+<td style="text-align: left;">2,85</td>
+<td style="text-align: left;">2,74</td>
+<td style="text-align: left;">2,66</td>
+<td style="text-align: left;">2,59</td>
+<td style="text-align: left;">2,54</td>
+<td style="text-align: left;">2,49</td>
+<td style="text-align: left;">2,42</td>
+<td style="text-align: left;">2,35</td>
+<td style="text-align: left;">2,28</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">4,45</td>
+<td style="text-align: left;">3,59</td>
+<td style="text-align: left;">3,20</td>
+<td style="text-align: left;">2,96</td>
+<td style="text-align: left;">2,81</td>
+<td style="text-align: left;">2,70</td>
+<td style="text-align: left;">2,61</td>
+<td style="text-align: left;">2,55</td>
+<td style="text-align: left;">2,49</td>
+<td style="text-align: left;">2,45</td>
+<td style="text-align: left;">2,38</td>
+<td style="text-align: left;">2,31</td>
+<td style="text-align: left;">2,23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">4,41</td>
+<td style="text-align: left;">3,55</td>
+<td style="text-align: left;">3,16</td>
+<td style="text-align: left;">2,93</td>
+<td style="text-align: left;">2,77</td>
+<td style="text-align: left;">2,66</td>
+<td style="text-align: left;">2,58</td>
+<td style="text-align: left;">2,51</td>
+<td style="text-align: left;">2,46</td>
+<td style="text-align: left;">2,41</td>
+<td style="text-align: left;">2,34</td>
+<td style="text-align: left;">2,27</td>
+<td style="text-align: left;">2,19</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">4,38</td>
+<td style="text-align: left;">3,52</td>
+<td style="text-align: left;">3,13</td>
+<td style="text-align: left;">2,90</td>
+<td style="text-align: left;">2,74</td>
+<td style="text-align: left;">2,63</td>
+<td style="text-align: left;">2,54</td>
+<td style="text-align: left;">2,48</td>
+<td style="text-align: left;">2,42</td>
+<td style="text-align: left;">2,38</td>
+<td style="text-align: left;">2,31</td>
+<td style="text-align: left;">2,23</td>
+<td style="text-align: left;">2,16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">4,35</td>
+<td style="text-align: left;">3,49</td>
+<td style="text-align: left;">3,10</td>
+<td style="text-align: left;">2,87</td>
+<td style="text-align: left;">2,71</td>
+<td style="text-align: left;">2,60</td>
+<td style="text-align: left;">2,51</td>
+<td style="text-align: left;">2,45</td>
+<td style="text-align: left;">2,39</td>
+<td style="text-align: left;">2,35</td>
+<td style="text-align: left;">2,28</td>
+<td style="text-align: left;">2,20</td>
+<td style="text-align: left;">2,12</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">4,30</td>
+<td style="text-align: left;">3,44</td>
+<td style="text-align: left;">3,05</td>
+<td style="text-align: left;">2,82</td>
+<td style="text-align: left;">2,66</td>
+<td style="text-align: left;">2,55</td>
+<td style="text-align: left;">2,46</td>
+<td style="text-align: left;">2,40</td>
+<td style="text-align: left;">2,34</td>
+<td style="text-align: left;">2,30</td>
+<td style="text-align: left;">2,23</td>
+<td style="text-align: left;">2,15</td>
+<td style="text-align: left;">2,07</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">4,26</td>
+<td style="text-align: left;">3,40</td>
+<td style="text-align: left;">3,01</td>
+<td style="text-align: left;">2,78</td>
+<td style="text-align: left;">2,62</td>
+<td style="text-align: left;">2,51</td>
+<td style="text-align: left;">2,42</td>
+<td style="text-align: left;">2,36</td>
+<td style="text-align: left;">2,30</td>
+<td style="text-align: left;">2,25</td>
+<td style="text-align: left;">2,18</td>
+<td style="text-align: left;">2,11</td>
+<td style="text-align: left;">2,03</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">4,23</td>
+<td style="text-align: left;">3,37</td>
+<td style="text-align: left;">2,98</td>
+<td style="text-align: left;">2,74</td>
+<td style="text-align: left;">2,59</td>
+<td style="text-align: left;">2,47</td>
+<td style="text-align: left;">2,39</td>
+<td style="text-align: left;">2,32</td>
+<td style="text-align: left;">2,27</td>
+<td style="text-align: left;">2,22</td>
+<td style="text-align: left;">2,15</td>
+<td style="text-align: left;">2,07</td>
+<td style="text-align: left;">1,99</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">4,20</td>
+<td style="text-align: left;">3,34</td>
+<td style="text-align: left;">2,95</td>
+<td style="text-align: left;">2,71</td>
+<td style="text-align: left;">2,56</td>
+<td style="text-align: left;">2,45</td>
+<td style="text-align: left;">2,36</td>
+<td style="text-align: left;">2,29</td>
+<td style="text-align: left;">2,24</td>
+<td style="text-align: left;">2,19</td>
+<td style="text-align: left;">2,12</td>
+<td style="text-align: left;">2,04</td>
+<td style="text-align: left;">1,96</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">4,17</td>
+<td style="text-align: left;">3,32</td>
+<td style="text-align: left;">2,92</td>
+<td style="text-align: left;">2,69</td>
+<td style="text-align: left;">2,53</td>
+<td style="text-align: left;">2,42</td>
+<td style="text-align: left;">2,33</td>
+<td style="text-align: left;">2,27</td>
+<td style="text-align: left;">2,21</td>
+<td style="text-align: left;">2,16</td>
+<td style="text-align: left;">2,09</td>
+<td style="text-align: left;">2,01</td>
+<td style="text-align: left;">1,93</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">4,08</td>
+<td style="text-align: left;">3,23</td>
+<td style="text-align: left;">2,84</td>
+<td style="text-align: left;">2,61</td>
+<td style="text-align: left;">2,45</td>
+<td style="text-align: left;">2,34</td>
+<td style="text-align: left;">2,25</td>
+<td style="text-align: left;">2,18</td>
+<td style="text-align: left;">2,12</td>
+<td style="text-align: left;">2,08</td>
+<td style="text-align: left;">2,00</td>
+<td style="text-align: left;">1,92</td>
+<td style="text-align: left;">1,84</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell" data-execution_count="12">
+<div id="tbl-mock2-f975" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="12">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mock2-f975-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Таблица&nbsp;14.5: Квантили <span class="math inline">\(f_{0{,}975}(k_1, k_2)\)</span> закона Фишера
+</figcaption>
+<div aria-describedby="tbl-mock2-f975-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="12">
+<table class="cell caption-top table table-sm table-striped small">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"><span class="math inline">\(k_2 \backslash k_1\)</span></th>
+<th style="text-align: left;">1</th>
+<th style="text-align: left;">2</th>
+<th style="text-align: left;">3</th>
+<th style="text-align: left;">4</th>
+<th style="text-align: left;">5</th>
+<th style="text-align: left;">6</th>
+<th style="text-align: left;">7</th>
+<th style="text-align: left;">8</th>
+<th style="text-align: left;">9</th>
+<th style="text-align: left;">10</th>
+<th style="text-align: left;">12</th>
+<th style="text-align: left;">15</th>
+<th style="text-align: left;">20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">38,51</td>
+<td style="text-align: left;">39,00</td>
+<td style="text-align: left;">39,17</td>
+<td style="text-align: left;">39,25</td>
+<td style="text-align: left;">39,30</td>
+<td style="text-align: left;">39,33</td>
+<td style="text-align: left;">39,36</td>
+<td style="text-align: left;">39,37</td>
+<td style="text-align: left;">39,39</td>
+<td style="text-align: left;">39,40</td>
+<td style="text-align: left;">39,41</td>
+<td style="text-align: left;">39,43</td>
+<td style="text-align: left;">39,45</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">17,44</td>
+<td style="text-align: left;">16,04</td>
+<td style="text-align: left;">15,44</td>
+<td style="text-align: left;">15,10</td>
+<td style="text-align: left;">14,88</td>
+<td style="text-align: left;">14,73</td>
+<td style="text-align: left;">14,62</td>
+<td style="text-align: left;">14,54</td>
+<td style="text-align: left;">14,47</td>
+<td style="text-align: left;">14,42</td>
+<td style="text-align: left;">14,34</td>
+<td style="text-align: left;">14,25</td>
+<td style="text-align: left;">14,17</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">12,22</td>
+<td style="text-align: left;">10,65</td>
+<td style="text-align: left;">9,98</td>
+<td style="text-align: left;">9,60</td>
+<td style="text-align: left;">9,36</td>
+<td style="text-align: left;">9,20</td>
+<td style="text-align: left;">9,07</td>
+<td style="text-align: left;">8,98</td>
+<td style="text-align: left;">8,90</td>
+<td style="text-align: left;">8,84</td>
+<td style="text-align: left;">8,75</td>
+<td style="text-align: left;">8,66</td>
+<td style="text-align: left;">8,56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">10,01</td>
+<td style="text-align: left;">8,43</td>
+<td style="text-align: left;">7,76</td>
+<td style="text-align: left;">7,39</td>
+<td style="text-align: left;">7,15</td>
+<td style="text-align: left;">6,98</td>
+<td style="text-align: left;">6,85</td>
+<td style="text-align: left;">6,76</td>
+<td style="text-align: left;">6,68</td>
+<td style="text-align: left;">6,62</td>
+<td style="text-align: left;">6,52</td>
+<td style="text-align: left;">6,43</td>
+<td style="text-align: left;">6,33</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">8,81</td>
+<td style="text-align: left;">7,26</td>
+<td style="text-align: left;">6,60</td>
+<td style="text-align: left;">6,23</td>
+<td style="text-align: left;">5,99</td>
+<td style="text-align: left;">5,82</td>
+<td style="text-align: left;">5,70</td>
+<td style="text-align: left;">5,60</td>
+<td style="text-align: left;">5,52</td>
+<td style="text-align: left;">5,46</td>
+<td style="text-align: left;">5,37</td>
+<td style="text-align: left;">5,27</td>
+<td style="text-align: left;">5,17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">8,07</td>
+<td style="text-align: left;">6,54</td>
+<td style="text-align: left;">5,89</td>
+<td style="text-align: left;">5,52</td>
+<td style="text-align: left;">5,29</td>
+<td style="text-align: left;">5,12</td>
+<td style="text-align: left;">4,99</td>
+<td style="text-align: left;">4,90</td>
+<td style="text-align: left;">4,82</td>
+<td style="text-align: left;">4,76</td>
+<td style="text-align: left;">4,67</td>
+<td style="text-align: left;">4,57</td>
+<td style="text-align: left;">4,47</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">7,57</td>
+<td style="text-align: left;">6,06</td>
+<td style="text-align: left;">5,42</td>
+<td style="text-align: left;">5,05</td>
+<td style="text-align: left;">4,82</td>
+<td style="text-align: left;">4,65</td>
+<td style="text-align: left;">4,53</td>
+<td style="text-align: left;">4,43</td>
+<td style="text-align: left;">4,36</td>
+<td style="text-align: left;">4,30</td>
+<td style="text-align: left;">4,20</td>
+<td style="text-align: left;">4,10</td>
+<td style="text-align: left;">4,00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">7,21</td>
+<td style="text-align: left;">5,71</td>
+<td style="text-align: left;">5,08</td>
+<td style="text-align: left;">4,72</td>
+<td style="text-align: left;">4,48</td>
+<td style="text-align: left;">4,32</td>
+<td style="text-align: left;">4,20</td>
+<td style="text-align: left;">4,10</td>
+<td style="text-align: left;">4,03</td>
+<td style="text-align: left;">3,96</td>
+<td style="text-align: left;">3,87</td>
+<td style="text-align: left;">3,77</td>
+<td style="text-align: left;">3,67</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">6,94</td>
+<td style="text-align: left;">5,46</td>
+<td style="text-align: left;">4,83</td>
+<td style="text-align: left;">4,47</td>
+<td style="text-align: left;">4,24</td>
+<td style="text-align: left;">4,07</td>
+<td style="text-align: left;">3,95</td>
+<td style="text-align: left;">3,85</td>
+<td style="text-align: left;">3,78</td>
+<td style="text-align: left;">3,72</td>
+<td style="text-align: left;">3,62</td>
+<td style="text-align: left;">3,52</td>
+<td style="text-align: left;">3,42</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">6,72</td>
+<td style="text-align: left;">5,26</td>
+<td style="text-align: left;">4,63</td>
+<td style="text-align: left;">4,28</td>
+<td style="text-align: left;">4,04</td>
+<td style="text-align: left;">3,88</td>
+<td style="text-align: left;">3,76</td>
+<td style="text-align: left;">3,66</td>
+<td style="text-align: left;">3,59</td>
+<td style="text-align: left;">3,53</td>
+<td style="text-align: left;">3,43</td>
+<td style="text-align: left;">3,33</td>
+<td style="text-align: left;">3,23</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">6,55</td>
+<td style="text-align: left;">5,10</td>
+<td style="text-align: left;">4,47</td>
+<td style="text-align: left;">4,12</td>
+<td style="text-align: left;">3,89</td>
+<td style="text-align: left;">3,73</td>
+<td style="text-align: left;">3,61</td>
+<td style="text-align: left;">3,51</td>
+<td style="text-align: left;">3,44</td>
+<td style="text-align: left;">3,37</td>
+<td style="text-align: left;">3,28</td>
+<td style="text-align: left;">3,18</td>
+<td style="text-align: left;">3,07</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">6,41</td>
+<td style="text-align: left;">4,97</td>
+<td style="text-align: left;">4,35</td>
+<td style="text-align: left;">4,00</td>
+<td style="text-align: left;">3,77</td>
+<td style="text-align: left;">3,60</td>
+<td style="text-align: left;">3,48</td>
+<td style="text-align: left;">3,39</td>
+<td style="text-align: left;">3,31</td>
+<td style="text-align: left;">3,25</td>
+<td style="text-align: left;">3,15</td>
+<td style="text-align: left;">3,05</td>
+<td style="text-align: left;">2,95</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">6,30</td>
+<td style="text-align: left;">4,86</td>
+<td style="text-align: left;">4,24</td>
+<td style="text-align: left;">3,89</td>
+<td style="text-align: left;">3,66</td>
+<td style="text-align: left;">3,50</td>
+<td style="text-align: left;">3,38</td>
+<td style="text-align: left;">3,29</td>
+<td style="text-align: left;">3,21</td>
+<td style="text-align: left;">3,15</td>
+<td style="text-align: left;">3,05</td>
+<td style="text-align: left;">2,95</td>
+<td style="text-align: left;">2,84</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">6,20</td>
+<td style="text-align: left;">4,77</td>
+<td style="text-align: left;">4,15</td>
+<td style="text-align: left;">3,80</td>
+<td style="text-align: left;">3,58</td>
+<td style="text-align: left;">3,41</td>
+<td style="text-align: left;">3,29</td>
+<td style="text-align: left;">3,20</td>
+<td style="text-align: left;">3,12</td>
+<td style="text-align: left;">3,06</td>
+<td style="text-align: left;">2,96</td>
+<td style="text-align: left;">2,86</td>
+<td style="text-align: left;">2,76</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">6,12</td>
+<td style="text-align: left;">4,69</td>
+<td style="text-align: left;">4,08</td>
+<td style="text-align: left;">3,73</td>
+<td style="text-align: left;">3,50</td>
+<td style="text-align: left;">3,34</td>
+<td style="text-align: left;">3,22</td>
+<td style="text-align: left;">3,12</td>
+<td style="text-align: left;">3,05</td>
+<td style="text-align: left;">2,99</td>
+<td style="text-align: left;">2,89</td>
+<td style="text-align: left;">2,79</td>
+<td style="text-align: left;">2,68</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">17</td>
+<td style="text-align: left;">6,04</td>
+<td style="text-align: left;">4,62</td>
+<td style="text-align: left;">4,01</td>
+<td style="text-align: left;">3,66</td>
+<td style="text-align: left;">3,44</td>
+<td style="text-align: left;">3,28</td>
+<td style="text-align: left;">3,16</td>
+<td style="text-align: left;">3,06</td>
+<td style="text-align: left;">2,98</td>
+<td style="text-align: left;">2,92</td>
+<td style="text-align: left;">2,82</td>
+<td style="text-align: left;">2,72</td>
+<td style="text-align: left;">2,62</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">18</td>
+<td style="text-align: left;">5,98</td>
+<td style="text-align: left;">4,56</td>
+<td style="text-align: left;">3,95</td>
+<td style="text-align: left;">3,61</td>
+<td style="text-align: left;">3,38</td>
+<td style="text-align: left;">3,22</td>
+<td style="text-align: left;">3,10</td>
+<td style="text-align: left;">3,01</td>
+<td style="text-align: left;">2,93</td>
+<td style="text-align: left;">2,87</td>
+<td style="text-align: left;">2,77</td>
+<td style="text-align: left;">2,67</td>
+<td style="text-align: left;">2,56</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">19</td>
+<td style="text-align: left;">5,92</td>
+<td style="text-align: left;">4,51</td>
+<td style="text-align: left;">3,90</td>
+<td style="text-align: left;">3,56</td>
+<td style="text-align: left;">3,33</td>
+<td style="text-align: left;">3,17</td>
+<td style="text-align: left;">3,05</td>
+<td style="text-align: left;">2,96</td>
+<td style="text-align: left;">2,88</td>
+<td style="text-align: left;">2,82</td>
+<td style="text-align: left;">2,72</td>
+<td style="text-align: left;">2,62</td>
+<td style="text-align: left;">2,51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">20</td>
+<td style="text-align: left;">5,87</td>
+<td style="text-align: left;">4,46</td>
+<td style="text-align: left;">3,86</td>
+<td style="text-align: left;">3,51</td>
+<td style="text-align: left;">3,29</td>
+<td style="text-align: left;">3,13</td>
+<td style="text-align: left;">3,01</td>
+<td style="text-align: left;">2,91</td>
+<td style="text-align: left;">2,84</td>
+<td style="text-align: left;">2,77</td>
+<td style="text-align: left;">2,68</td>
+<td style="text-align: left;">2,57</td>
+<td style="text-align: left;">2,46</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">22</td>
+<td style="text-align: left;">5,79</td>
+<td style="text-align: left;">4,38</td>
+<td style="text-align: left;">3,78</td>
+<td style="text-align: left;">3,44</td>
+<td style="text-align: left;">3,22</td>
+<td style="text-align: left;">3,05</td>
+<td style="text-align: left;">2,93</td>
+<td style="text-align: left;">2,84</td>
+<td style="text-align: left;">2,76</td>
+<td style="text-align: left;">2,70</td>
+<td style="text-align: left;">2,60</td>
+<td style="text-align: left;">2,50</td>
+<td style="text-align: left;">2,39</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">24</td>
+<td style="text-align: left;">5,72</td>
+<td style="text-align: left;">4,32</td>
+<td style="text-align: left;">3,72</td>
+<td style="text-align: left;">3,38</td>
+<td style="text-align: left;">3,15</td>
+<td style="text-align: left;">2,99</td>
+<td style="text-align: left;">2,87</td>
+<td style="text-align: left;">2,78</td>
+<td style="text-align: left;">2,70</td>
+<td style="text-align: left;">2,64</td>
+<td style="text-align: left;">2,54</td>
+<td style="text-align: left;">2,44</td>
+<td style="text-align: left;">2,33</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">26</td>
+<td style="text-align: left;">5,66</td>
+<td style="text-align: left;">4,27</td>
+<td style="text-align: left;">3,67</td>
+<td style="text-align: left;">3,33</td>
+<td style="text-align: left;">3,10</td>
+<td style="text-align: left;">2,94</td>
+<td style="text-align: left;">2,82</td>
+<td style="text-align: left;">2,73</td>
+<td style="text-align: left;">2,65</td>
+<td style="text-align: left;">2,59</td>
+<td style="text-align: left;">2,49</td>
+<td style="text-align: left;">2,39</td>
+<td style="text-align: left;">2,28</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">28</td>
+<td style="text-align: left;">5,61</td>
+<td style="text-align: left;">4,22</td>
+<td style="text-align: left;">3,63</td>
+<td style="text-align: left;">3,29</td>
+<td style="text-align: left;">3,06</td>
+<td style="text-align: left;">2,90</td>
+<td style="text-align: left;">2,78</td>
+<td style="text-align: left;">2,69</td>
+<td style="text-align: left;">2,61</td>
+<td style="text-align: left;">2,55</td>
+<td style="text-align: left;">2,45</td>
+<td style="text-align: left;">2,34</td>
+<td style="text-align: left;">2,23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">30</td>
+<td style="text-align: left;">5,57</td>
+<td style="text-align: left;">4,18</td>
+<td style="text-align: left;">3,59</td>
+<td style="text-align: left;">3,25</td>
+<td style="text-align: left;">3,03</td>
+<td style="text-align: left;">2,87</td>
+<td style="text-align: left;">2,75</td>
+<td style="text-align: left;">2,65</td>
+<td style="text-align: left;">2,57</td>
+<td style="text-align: left;">2,51</td>
+<td style="text-align: left;">2,41</td>
+<td style="text-align: left;">2,31</td>
+<td style="text-align: left;">2,20</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">5,42</td>
+<td style="text-align: left;">4,05</td>
+<td style="text-align: left;">3,46</td>
+<td style="text-align: left;">3,13</td>
+<td style="text-align: left;">2,90</td>
+<td style="text-align: left;">2,74</td>
+<td style="text-align: left;">2,62</td>
+<td style="text-align: left;">2,53</td>
+<td style="text-align: left;">2,45</td>
+<td style="text-align: left;">2,39</td>
+<td style="text-align: left;">2,29</td>
+<td style="text-align: left;">2,18</td>
+<td style="text-align: left;">2,07</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Скопировано");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Скопировано");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alexshem\.github\.io\/stats-2026\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Прокручиваемый код","output":"Прокручиваемый вывод"};
+  </script>
+<nav class="page-navigation" aria-label="Страница">
+  <div class="nav-page nav-page-previous">
+      <a href="../exams/mock-midterm.html" class="pagination-link" aria-label="Пробная контрольная работа по теории вероятностей">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Пробная контрольная работа по теории вероятностей</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../appendices/how-to-lie.html" class="pagination-link" aria-label="Как лгать при помощи статистики">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Как лгать при помощи статистики</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/AlexShem/stats-2026/issues/new" class="toc-action"><i class="bi bi-github"></i>Сообщить о проблеме</a></li></ul></div></div></div></footer></body></html>
