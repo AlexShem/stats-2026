@@ -65,8 +65,9 @@ pip install numpy matplotlib sympy
   сказано там же).
 - Последний семинар (пятница 18 декабря) посвящён дополнительным темам:
   цепи Маркова и их применение в обучении с подкреплением.
-  [Скачать блокнот с симуляцией робота](https://raw.githubusercontent.com/AlexShem/stats-2026/main/notebooks/14-markov-rl.ipynb)
-  для запуска в JupyterLab. Инструкция находится в первой ячейке.
+  [Скачать блокнот с симуляцией робота](notebooks/14-markov-rl.ipynb){download="14-markov-rl.ipynb"}
+  для запуска в JupyterLab (инструкция в первой ячейке) или
+  [посмотреть его на GitHub](https://github.com/AlexShem/stats-2026/blob/main/notebooks/14-markov-rl.ipynb).
 
 ```{python}
 #| label: tbl-schedule
