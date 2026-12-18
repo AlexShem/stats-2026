@@ -41,6 +41,8 @@ publish: all labs  ## собрать всё и выложить на GitHub Page
 	mkdir -p _output/book/notebooks
 	find _output/notebooks -maxdepth 1 -name 'lab-*.ipynb' ! -name '*-solutions.ipynb' \
 	  -exec cp {} _output/book/notebooks/ \;
+	# Готовые блокноты семинаров (без заготовок и решений) идут на сайт как есть
+	cp notebooks/*.ipynb _output/book/notebooks/
 	$(VENV) quarto publish gh-pages --no-render --no-prompt
 
 new:  ## новый семинар из шаблона и ветки: make new N=03 SLUG=random-variables
